@@ -174,7 +174,7 @@
       tiles.push(mine);
       ids.filter((k) => k !== pid).forEach((k) => { const p = S.peers.get(k); const s = st[k] || {}; tiles.push({ pid: k, name: s.name || 'مشارك', mic: s.mic, cam: s.cam || s.screen, screen: s.screen, hand: s.hand, host: s.role === 'host', stream: p ? p.stream : null, net: p ? p.net : 'new' }); });
       tiles.sort((a, b) => (b.screen - a.screen) || (b.host - a.host));
-      v.classList.toggle('focus', tiles.some((t) => t.screen) && !S.board);
+      v.classList.toggle('focus', tiles.some((t) => t.screen) && !S.board); v.classList.toggle('pip', tiles.length === 2 && !S.board); v.classList.toggle('many', tiles.length > 2);
       const keep = new Set();
       tiles.forEach((t, i) => {
         keep.add(t.pid); let el = v.querySelector('[data-pid="' + CSS.escape(t.pid) + '"]');
@@ -186,7 +186,7 @@
         const av = el.querySelector('.av'); av.style.display = t.cam && t.stream ? 'none' : ''; av.textContent = A.initials(t.name);
         el.querySelector('.nm').textContent = (t.host ? 'المدرب · ' : '') + t.name + (t.mic ? '' : ' · صامت');
         el.querySelector('.hand').classList.toggle('hide', !t.hand);
-        el.classList.toggle('scr', !!t.screen); el.style.order = i;
+        el.classList.toggle('scr', !!t.screen); el.classList.toggle('me', t.pid === pid); el.classList.toggle('mirror', t.pid === pid && !t.screen); el.style.order = i;
         if (t.pid === pid) { if (t.stream) vid.play().catch(() => {}); }
         else if (t.stream) { /* الصوت البعيد يعمل حتى لو الفيديو مخفي */ if (S.soundOff) vid.muted = true; if (vid.paused) vid.play().catch(() => { vid.muted = true; S.soundOff = true; vid.play().catch(() => {}); soundBtn(); }); }
         const nt = el.querySelector('.net'); const ns = t.pid === pid || !rtcOk ? '' : t.net === 'failed' ? 'تعذر الاتصال المباشر بهذا المشارك' : (t.net === 'new' || t.net === 'checking') ? 'جار الاتصال…' : t.net === 'disconnected' ? 'انقطع الاتصال، جار الإعادة…' : '';
