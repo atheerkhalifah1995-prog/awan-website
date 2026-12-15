@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل المباشر | منصة أوان</title>
+<meta name="claude:search" content="Arabic RTL live classroom for the Awan Training platform: trainer and trainees meet in the browser with camera, microphone, screen sharing, a shared whiteboard, chat, raised hands, quick polls, recording and automatic attendance.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/awan-app.css">
+</head>
+<body style="background:#14112F">
+<main class="live" id="live"><div class="pane" style="grid-column:1/-1;padding:30px"><div class="empty">جار تجهيز الفصل…</div></div></main>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script src="js/awan-content.js"></script>
+<script src="js/awan-live.js"></script>
+<script>
+{
+  const A = window.Awan, esc = A.esc;
+  const id = A.qs('s') || A.hashArg();
+  const stop = (title, text, btn) => { document.getElementById('live').innerHTML = '<div class="pane" style="grid-column:1/-1;padding:40px;max-width:620px;margin:40px auto;height:auto"><div class="empty"><b>' + esc(title) + '</b>' + esc(text) + '<p style="margin-top:16px"><a class="btn b-pri" href="account.html#sessions">' + esc(btn || 'العودة إلى مواعيدي') + '</a></p></div></div>'; };
+  (async () => {
+    const me = await A.require();
+    await A.shell('account.html');
+    const s = id && await A.db.get('sessions', id);
+    if (!s) return stop('الجلسة غير موجودة', 'تأكد من الرابط أو افتح الجلسة من صفحة مواعيدي.');
+    const c = await A.course(s.course_code) || { title: s.course_code };
+    const isHost = me.role === 'admin' || s.trainer_id === me.id;
+    if (!isHost) {
+      const en = (await A.db.list('enrollments', { eq: { user_id: me.id, course_code: s.course_code } })).filter((e) => e.status === 'active' || e.status === 'completed');
+      if (!en.length) return stop('هذه الجلسة لمتدربي الدورة فقط', 'إذا سجلت ولم يُفعّل تسجيلك بعد، تواصل مع أوان.');
+      if (s.status === 'cancelled') return stop('ألغيت هذه الجلسة', 'ستجد الموعد البديل في صفحة مواعيدي.');
+      if (s.status === 'done') return stop('انتهت هذه الجلسة', 'يمكنك مراجعة محتوى الدورة من قاعة التعلم.');
+      const early = new Date(s.starts_at).getTime() - Date.now();
+      if (s.status !== 'live' && early > 15 * 60000) return stop('لم يبدأ الفصل بعد', 'يفتح الدخول قبل الموعد بربع ساعة. الموعد ' + A.fmtDT(s.starts_at) + '.');
+    }
+    if (s.mode === 'onsite') return stop('هذه جلسة حضورية', 'المكان: ' + (s.location || 'مقر أوان في الرياض') + '.');
+    await AwanLive.start(s, me, c, isHost);
+  })().catch(A.fail);
+}
+</script>
+</body>
+</html>

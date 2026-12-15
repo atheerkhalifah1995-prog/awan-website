@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوان للتدريب والاستشارات | دورات تدريبية واستشارات في السعودية</title>
+<meta name="claude:search" content="Arabic RTL corporate website for Awan Training and Consultancy in Riyadh, Saudi Arabia, in purple, green and mint brand colours. A light hero with a purple device frame showing the training path, animated key figures (more than 10,000 trainees, 314 courses in 19 categories), featured course cards, a grid of 19 course category photo tiles linking to the catalog, bento service blocks, an accreditation timeline, moving strips of 19 partner logos and accreditation badges, and a contact block with phones, address, social links and a registration form that can preselect a course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#28857A;--teal-d:#1F6E65;--ink:#484393;--ink-2:#535063;--mist:#F3F2FA;--line:#E2E0F0;--mint:#8CD1BE;--bg:#F9F8FD;--white:#fff;--radius:26px;--shadow:0 24px 50px -26px rgba(72,67,147,.45)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;overflow-x:clip;font-size:17px}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.menu{display:flex;gap:24px;list-style:none;align-items:center}
+.menu a{color:#fff;font-weight:500;opacity:.92;position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:2px;border-radius:2px;background:var(--mint);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.menu a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-size:16px;transition:transform .25s,box-shadow .25s,background .25s,color .25s;cursor:pointer;border:0;font-family:inherit}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);background:var(--teal-d)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2E2A66;transform:translateY(-2px)}
+.btn .ar{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);transition:transform .25s}
+.btn:hover .ar{transform:translateX(-4px)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;width:44px;height:44px}
+@media(max-width:960px){.menu{display:none}.burger{display:block}.menu.open{display:flex;flex-direction:column;position:absolute;top:100%;inset-inline:0;background:var(--ink);padding:22px 8%;gap:16px}}
+
+/* rail: speech bubble scroll marker */
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);height:46vh;width:4px;background:var(--line);border-radius:4px;z-index:60;display:none}
+.rail .fill{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(var(--mint),var(--teal));border-radius:4px}
+.rail .bubble{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ink);box-shadow:0 10px 24px -8px rgba(72,67,147,.7);display:grid;place-items:center}
+.rail .bubble svg{width:20px;height:20px}
+.rail .label{position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:#fff;padding:4px 12px;border-radius:12px;border-end-start-radius:3px;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+@media(min-width:1280px){.rail{display:block}}
+
+/* hero */
+.hhero{position:relative;padding:150px 0 90px;overflow:hidden;background:var(--bg)}
+.hhero::before{content:"";position:absolute;top:0;inset-inline:0;height:12px;background:var(--ink)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.blob.b1{width:520px;height:520px;background:radial-gradient(circle,rgba(100,177,157,.22),transparent 70%);top:-120px;inset-inline-start:-160px;animation:float 14s ease-in-out infinite}
+.blob.b2{width:460px;height:460px;background:radial-gradient(circle,rgba(72,67,147,.16),transparent 70%);bottom:-160px;inset-inline-end:20%;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(30px,-26px)}}
+.hgrid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hhero h1{font-size:clamp(38px,5.4vw,70px);font-weight:700;line-height:1.15;margin:22px 0 0;color:var(--ink)}
+.hhero h1 span{display:block;color:var(--teal)}
+.hline{display:block;width:110px;height:7px;border-radius:7px;background:var(--mintb);margin:26px 0}
+.hhero .lead{font-size:20px;color:var(--ink-2);max-width:560px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hchips{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.hchips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.hchips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.hvisual{position:relative;justify-self:center;width:min(400px,100%)}
+.frame{background:var(--ink);border-radius:52px;padding:26px;box-shadow:0 40px 80px -40px rgba(46,42,102,.8);transform:rotate(-3deg);transition:transform .6s}
+.hvisual:hover .frame{transform:rotate(0)}
+.screen{background:#514CA0;border-radius:32px;overflow:hidden;color:#fff}
+.screen video{width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.9}
+.tl{list-style:none;padding:26px 26px 30px;position:relative;display:grid;gap:24px}
+.tl::before{content:"";position:absolute;top:38px;bottom:44px;inset-inline-start:38px;width:3px;border-radius:3px;background:#9FD8D1}
+.tl li{display:flex;gap:16px;align-items:center;position:relative}
+.tl .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mintb);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(159,216,209,.18)}
+.tl .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+.tl b{display:block;font-family:'Readex Pro',sans-serif;font-weight:600;font-size:18px;line-height:1.3}
+.tl small{font-size:14px;opacity:.8}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:20px;border-end-start-radius:5px;padding:12px 18px;box-shadow:0 22px 40px -22px rgba(46,42,102,.6);font-family:'Readex Pro',sans-serif;font-weight:600;font-size:16px;line-height:1.3;animation:bob 6s ease-in-out infinite}
+.float small{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:500;font-size:13px;color:var(--ink-2)}
+.float.f1{top:40px;inset-inline-start:-58px}
+.float.f2{bottom:70px;inset-inline-end:-44px;animation-delay:-3s;background:var(--teal);color:#fff}
+.float.f2 small{color:#E9F5F1}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;font-family:'Readex Pro',sans-serif;font-weight:500;font-size:18px;transform:rotate(-1.2deg);margin:0 -3%;box-shadow:0 20px 40px -30px rgba(46,42,102,.8)}
+.ticker .track{display:inline-flex;gap:44px;animation:tick 32s linear infinite;padding-inline-start:44px}
+.ticker .track span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mintb);margin-inline-start:44px;vertical-align:middle}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* sections */
+section{padding:110px 0;position:relative}
+.title{font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.25;margin:14px 0 16px}
+.sub{color:var(--ink-2);font-size:19px;max-width:640px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+
+/* categories */
+.hcat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
+.hcat{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/3;color:#fff;background:#2E2A66;box-shadow:0 14px 34px -18px rgba(46,42,102,.6)}
+.hcat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.hcat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,42,102,0) 30%,rgba(46,42,102,.92) 100%)}
+.hcat:hover img{transform:scale(1.07)}
+.hcat span{position:absolute;inset-inline:14px;bottom:12px;z-index:2}
+.hcat b{display:block;font-family:'Readex Pro',sans-serif;font-size:16px;font-weight:600;line-height:1.35}
+.hcat small{font-size:13px;color:var(--mint)}
+@media(max-width:600px){.hcat-grid{grid-template-columns:repeat(2,1fr);gap:10px}.hcat{border-radius:16px}.hcat b{font-size:14px}.hcat small{font-size:12px}.hcat span{inset-inline:10px;bottom:10px}}
+.socials{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.socials a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--mist);color:var(--ink);transition:.25s}
+.socials a:hover{background:var(--teal);color:#fff}
+.socials svg{width:20px;height:20px}
+
+/* stats */
+.stats-sec{padding:80px 0 0}
+.stats{display:grid;container-type:inline-size;grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:34px 24px;position:relative}
+.stat+.stat::before{content:"";position:absolute;inset-inline-start:0;top:28%;bottom:28%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:clamp(36px,3.6vw,56px);font-size:min(56px,4.2cqi);white-space:nowrap;font-weight:800;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.stat b .cnt{display:inline;font-size:inherit;margin:0;color:inherit;font-weight:inherit}
+.stat>span{display:block;margin-top:14px;color:var(--ink-2);font-size:16px;line-height:1.6}
+
+/* courses */
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);padding:6px;border-radius:999px}
+.tab{border:0;background:none;padding:10px 22px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px;transition:background .3s,color .3s}
+.tab.active{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.course{background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s,opacity .4s}
+.course.hide{display:none}
+.course:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.course .img{position:relative;aspect-ratio:16/11;overflow:hidden;margin:10px 10px 0;border-radius:22px}
+.course .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.course:hover .img img{transform:scale(1.07)}
+.course .badge{position:absolute;z-index:2;top:14px;inset-inline-start:14px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;padding:5px 14px;border-radius:14px;border-end-start-radius:4px}
+.course .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.course h3{font-size:22px;font-weight:600;line-height:1.4}
+.course p{color:var(--ink-2);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.meta span{display:inline-flex;align-items:center;gap:6px;background:var(--mist);color:var(--ink);font-size:14px;font-weight:600;padding:6px 12px;border-radius:12px}
+.meta svg{width:15px;height:15px;color:var(--teal)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;border-top:1px dashed var(--line)}
+.cfoot a.reg{background:var(--teal);color:#fff;font-weight:600;font-size:15px;padding:10px 20px;border-radius:999px;transition:background .25s}
+.cfoot a.reg:hover{background:var(--teal-d)}
+.cfoot a.more{color:var(--ink);font-weight:600;font-size:15px}
+
+/* services bento */
+.bento{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto;gap:24px;margin-top:50px;text-align:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:30px;padding:36px 34px;transition:transform .4s,box-shadow .4s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card.big{grid-row:span 2;background:var(--ink);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+.card.big::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06);inset-inline-end:-80px;bottom:-90px}
+.card.big p{color:#D3D0EE}
+.card .ic{width:60px;height:60px;border-radius:18px;border-end-start-radius:5px;background:var(--mintp);display:grid;place-items:center;color:var(--teal);margin-bottom:22px}
+.card.big .ic{background:rgba(255,255,255,.12);color:var(--mint);width:76px;height:76px}
+.card .ic svg{width:30px;height:30px}
+.card h3{font-size:26px;font-weight:600;margin-bottom:10px}
+.card.big h3{font-size:34px}
+.card p{color:var(--ink-2);font-size:17px}
+.card.big .btn{align-self:flex-start;margin-top:26px;position:relative;z-index:1}
+
+/* about */
+.about{background:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.photo-wrap{position:relative;padding:0 0 30px 30px}
+.photo-wrap::before{content:"";position:absolute;inset:40px 0 0 0;border-radius:36px;background:var(--mintp);border:2px solid var(--mintb)}
+.about .photo{position:relative;border-radius:36px;overflow:hidden;box-shadow:var(--shadow)}
+.about .photo img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.year{position:absolute;z-index:2;bottom:52px;inset-inline-start:-14px;background:var(--ink);color:#fff;border-radius:22px;border-end-start-radius:6px;padding:16px 22px;box-shadow:0 20px 40px -20px rgba(46,42,102,.8)}
+.year b{display:block;font-family:'Readex Pro',sans-serif;font-size:34px;font-weight:700;line-height:1}
+.year small{font-size:14px;opacity:.85}
+.checks{list-style:none;display:grid;gap:14px;margin:28px 0 36px}
+.checks li{display:flex;gap:14px;align-items:center;font-size:18px;background:var(--bg);border-radius:18px;padding:14px 16px}
+.checks .dot{flex:none;width:32px;height:32px;border-radius:11px;background:var(--teal);display:grid;place-items:center;color:#fff}
+.checks svg{width:16px;height:16px}
+
+/* why bento on purple */
+.why{background:var(--ink);color:#fff;border-radius:48px;margin:0 2%}
+.why .title{color:#fff}.why .sub{color:#D3D0EE}
+.why .kicker{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:22px;margin-top:56px;text-align:start}
+.why-item{border-radius:28px;padding:32px 28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .35s,transform .35s}
+.why-item.tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px}
+.why-item.tall h4{font-size:30px}
+.why-item.wide{grid-column:span 2}
+.why-item.mint{background:var(--mintb);border-color:transparent;color:#1d1a4a}
+.why-item.mint p{color:#24304a}
+.why-item.mint .ic{background:#fff;color:var(--teal)}
+.why-item:hover{transform:translateY(-6px)}
+.why-item .ic{width:52px;height:52px;border-radius:16px;border-end-start-radius:5px;background:var(--teal);display:grid;place-items:center;margin-bottom:18px;color:#fff}
+.why-item .ic svg{width:26px;height:26px}
+.why-item h4{font-size:22px;margin-bottom:8px;font-weight:600}
+.why-item p{font-size:16px;color:#D3D0EE}
+
+/* band */
+.band-sec{padding:110px 0 0}
+.band{position:relative;min-height:420px;display:flex;align-items:center;color:#fff;background-size:cover;background-position:center;border-radius:40px;overflow:hidden;padding:60px 56px}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,42,102,.25),rgba(46,42,102,.92) 60%)}
+.band>div{position:relative;z-index:2;max-width:620px}
+.band h2{font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.25;margin-bottom:16px}
+.band p{font-size:19px;opacity:.92;margin-bottom:28px}
+
+/* certificates timeline */
+.cert{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.cert-box{background:var(--ink);color:#fff;border-radius:44px;padding:48px 40px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cert-box::before{content:"";position:absolute;inset:18px;border-radius:30px;background:#514CA0}
+.cert-box>*{position:relative}
+.seal{width:190px;height:190px;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8CD1BE,var(--mintb) 50%,var(--teal));display:grid;place-items:center;color:#fff;box-shadow:0 0 0 12px rgba(100,177,157,.18),0 0 0 26px rgba(100,177,157,.08)}
+.seal b{font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:700;display:block;line-height:1.15}
+.seal small{font-size:13px;letter-spacing:1px}
+.cert-box h4{font-size:24px;font-weight:600}
+.cert-box p{color:#D3D0EE;margin-top:6px}
+.steps{list-style:none;position:relative;margin-top:34px;display:grid;gap:22px}
+.steps::before{content:"";position:absolute;top:20px;bottom:20px;inset-inline-start:19px;width:3px;border-radius:3px;background:linear-gradient(var(--mintb),#9FD8D1)}
+.steps li{display:flex;gap:20px;align-items:flex-start;position:relative}
+.steps .n{flex:none;width:41px;height:41px;border-radius:50%;background:#fff;border:3px solid var(--mintb);display:grid;place-items:center;font-family:'Readex Pro',sans-serif;font-weight:700;color:var(--teal)}
+.steps .c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;flex:1;font-weight:600;transition:transform .3s,border-color .3s}
+.steps li:hover .c{transform:translateX(-6px);border-color:var(--mintb)}
+.steps small{display:block;color:var(--ink-2);font-weight:400;font-size:15px}
+
+/* partner and accreditation strips */
+.clients{background:#fff;overflow:hidden}
+.strip{position:relative;overflow:hidden;margin-top:48px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.strip .row{display:flex;gap:22px;width:max-content;animation:slide 40s linear infinite}
+.strip.rev .row{animation-direction:reverse;animation-duration:50s}
+.strip:hover .row{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(50%)}}
+.logo-card{flex:none;width:220px;height:130px;background:var(--bg);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:center;padding:18px 22px;transition:background .35s,border-color .35s}
+.logo-card img{max-height:90px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .35s,opacity .35s}
+.logo-card:hover{background:#fff;border-color:var(--mintb)}
+.logo-card:hover img{filter:none;opacity:1}
+.accr-title{display:block;text-align:center;font-family:'Readex Pro',sans-serif;font-weight:600;color:var(--ink);font-size:20px;margin-top:64px}
+.acc{flex:none;width:150px;height:110px;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.acc img{max-height:80px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .35s,opacity .35s}
+.acc:hover img{filter:none;opacity:1}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.info{display:grid;gap:14px;margin-top:30px}
+.info a,.info div.row{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px 20px;border-radius:22px;border-end-start-radius:6px;transition:transform .3s,border-color .3s}
+.info a:hover{transform:translateX(-5px);border-color:var(--mintb)}
+.info .ic{width:50px;height:50px;border-radius:16px;background:var(--mintp);color:var(--teal);display:grid;place-items:center;flex:none}
+.info .ic svg{width:24px;height:24px}
+.info small{display:block;color:var(--ink-2);font-size:14px}
+.info b{font-size:18px;font-weight:600;direction:ltr;display:inline-block;unicode-bidi:plaintext}
+form.card-form{background:#fff;border:1px solid var(--line);border-radius:36px;padding:40px;box-shadow:var(--shadow);border-top:8px solid var(--ink)}
+form.card-form h3{font-size:26px;font-weight:600;margin-bottom:6px}
+form.card-form>p{color:var(--ink-2);margin-bottom:24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);outline:none;min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(100,177,157,.2)}
+.field textarea{min-height:110px;resize:vertical}
+form.card-form .btn{margin-top:18px;width:100%;justify-content:center;font-size:17px}
+.form-ok{display:none;margin-top:16px;color:var(--teal-d);font-weight:600;text-align:center}
+
+/* footer */
+footer{background:#2E2A66;color:#D9D7F0;padding:80px 0 30px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
+footer img{height:60px;width:auto;margin-bottom:18px}
+footer p{font-size:15px;opacity:.85;max-width:420px}
+footer h5{color:#fff;font-size:17px;margin-bottom:16px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:10px;font-size:15px}
+footer ul a:hover{color:var(--mint)}
+.legal{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;opacity:.8}
+.info-band{margin-top:50px;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:18px}
+.ib-item{background:#fff;border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px;color:var(--ink)}
+.ib-item img{height:62px;width:auto;object-fit:contain;flex:none}
+.ib-item small{display:block;font-size:14px;color:var(--ink-2)}
+.ib-item b{font-size:18px;direction:ltr;display:inline-block;unicode-bidi:plaintext}
+.ib-item.pays{flex-direction:column;align-items:stretch;justify-content:center;gap:10px}
+.ib-item .pay-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.ib-item .pay-row img{width:100%;height:46px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.wa{position:fixed;bottom:24px;right:24px;z-index:55;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.7)}
+.wa svg{width:30px;height:30px;color:#fff}
+
+@media(max-width:1000px){
+  .hgrid,.split,.cert,.contact-grid{grid-template-columns:1fr;gap:56px}
+  .hvisual{width:min(360px,86%)}
+  .float.f1{inset-inline-start:-30px}.float.f2{inset-inline-end:-24px}
+  .courses{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}.stat b{font-size:clamp(36px,9vw,56px);font-size:clamp(34px,11cqi,56px)}.stat:first-child{grid-column:span 2;border-bottom:1px solid var(--line)}.stat:nth-child(2)::before,.stat:nth-child(4)::before{display:none}
+  .why-grid{grid-template-columns:1fr 1fr}.why-item.tall{grid-row:auto;grid-column:span 2;min-height:0}
+  .info-band{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  section{padding:80px 0}
+  .hhero{padding-top:120px}
+  .courses,.bento,.why-grid,.fields,.foot-grid{grid-template-columns:1fr}
+  .card.big{grid-row:auto;min-height:0}
+  .why-item.tall,.why-item.wide{grid-column:auto}
+  .why{border-radius:32px}
+  .band{padding:44px 26px}
+  .stat{padding:26px 20px}
+  form.card-form{padding:26px}
+  .float{font-size:14px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<link rel="stylesheet" href="css/awan-ui.css">
+<!--awan:seo-->
+<link rel="canonical" href="https://awan.com.sa/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="طوّر فريقك بدورات تطبيقية تظهر نتائجها في العمل - أوان للتدريب والاستشارات في الرياض.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أوان للتدريب والاستشارات">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="أوان للتدريب والاستشارات | دورات تدريبية واستشارات في السعودية">
+<meta property="og:description" content="طوّر فريقك بدورات تطبيقية تظهر نتائجها في العمل - أوان للتدريب والاستشارات في الرياض.">
+<meta property="og:url" content="https://awan.com.sa/">
+<meta property="og:image" content="https://awan.com.sa/images/course-anesthesia.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awan_tc">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://awan.com.sa/#org","name":"شركة أوان للتدريب والاستشارات المحدودة","alternateName":["Awan Training & Consulting","أوان للتدريب"],"url":"https://awan.com.sa/","logo":"https://awan.com.sa/images/logo-white.png","email":"info@awan.com.sa","telephone":["+966112366888","+966112364888"],"foundingDate":"2018","address":{"@type":"PostalAddress","streetAddress":"4180 طريق الأمير محمد بن سلمان، حي الربيع، الدور الأول، مكتب 4","addressLocality":"الرياض","postalCode":"13316","addressCountry":"SA"},"areaServed":"SA","sameAs":["https://www.linkedin.com/company/awan-training","https://www.instagram.com/awan_tc","https://x.com/awan_tc"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+966566306888","availableLanguage":["ar","en"]}]},{"@type":"WebSite","@id":"https://awan.com.sa/#site","url":"https://awan.com.sa/","name":"أوان للتدريب والاستشارات","inLanguage":"ar","publisher":{"@id":"https://awan.com.sa/#org"}}]}</script>
+<!--/awan:seo-->
+</head>
+<body>
+
+<div class="rail" aria-hidden="true">
+  <div class="fill" id="railFill"></div>
+  <div class="bubble" id="railBubble"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+  <div class="label" id="railLabel">الرئيسية</div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="brand"><img src="images/logo-white.png" alt="أوان"></a>
+    <ul class="menu" id="menu">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="programs.html">الدورات</a></li>
+      <li><a href="#certificates">الشهادات</a></li>
+      <li><a href="#clients">عملاؤنا</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="#contact" class="btn btn-primary" style="padding:10px 22px;font-size:15px">سجّل الآن</a>
+      <button class="burger" id="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hhero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="kicker reveal in">أوان للتدريب والاستشارات · الرياض · منذ 2018</span>
+      <h1 class="reveal in d1">طوّر فريقك بدورات تطبيقية <span>تظهر نتائجها في العمل</span></h1>
+      <i class="hline reveal in d1"></i>
+      <p class="lead reveal in d2">أكثر من 300 دورة في 19 تصنيفًا، لكل دورة نبذة ومحاور واضحة وسعر موحد 500 ريال. اختر ما يناسبك وسجّل مباشرة.</p>
+      <div class="hero-actions reveal in d2">
+        <a href="programs.html" class="btn btn-primary">استعرض الدورات <span class="ar">←</span></a>
+        <a href="#contact" class="btn btn-line">تواصل مع فريقنا</a>
+      </div>
+      <ul class="hchips reveal in d3">
+        <li>حضوري وأونلاين</li><li>بالعربية والإنجليزية</li><li>شهادة لكل متدرب</li>
+      </ul>
+    </div>
+    <div class="hvisual reveal in d2">
+      <div class="frame">
+        <div class="screen">
+          <video muted playsinline autoplay loop preload="auto"><source src="images/saudi-training.mp4" type="video/mp4"></video>
+          <ol class="tl">
+            <li><span class="dot"></span><div><b>اختر دورتك</b><small>برامج طبية وإدارية</small></div></li>
+            <li><span class="dot"></span><div><b>تدرّب عملياً</b><small>حضوري أو أونلاين</small></div></li>
+            <li><span class="dot"></span><div><b>احصل على شهادتك</b><small>شهادة معتمدة من أوان</small></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="float f1">ISO 30401<small>إدارة المعرفة</small></div>
+      <div class="float f2">شهادة لكل متدرب<small>توثّق مهاراتك</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>دورات تدريبية</span><span>استشارات مهنية</span><span>تطوير القيادة</span><span>إدارة التغيير</span><span>البرامج الطبية</span><span>البرامج الإدارية</span><span>شهادات معتمدة</span>
+  <span>دورات تدريبية</span><span>استشارات مهنية</span><span>تطوير القيادة</span><span>إدارة التغيير</span><span>البرامج الطبية</span><span>البرامج الإدارية</span><span>شهادات معتمدة</span>
+</div></div>
+
+<!-- STATS -->
+<section class="stats-sec" aria-label="أوان بالأرقام">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b><bdi class="cnt" dir="ltr" data-to="10000" data-pre="+">+10,000</bdi></b><span>متدرب ومتدربة استفادوا من برامجنا</span></div>
+      <div class="stat"><b><span class="cnt" data-to="314">314</span></b><span>دورة تدريبية متاحة للتسجيل</span></div>
+      <div class="stat"><b><span class="cnt" data-to="19">19</span></b><span>تصنيفًا تدريبيًا متخصصًا</span></div>
+      <div class="stat"><b><span class="cnt" data-to="19">19</span></b><span>جهة حكومية وخاصة وثقت بنا</span></div>
+      <div class="stat"><b><span class="cnt" data-to="14">14</span></b><span>شهادة واعتماد مهني</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="kicker reveal">الدورات التدريبية</span>
+        <h2 class="title reveal">أبرز دوراتنا القادمة</h2>
+        <p class="sub reveal">اختر الدورة المناسبة لاحتياجك، وشاهد المدة والمستوى ونوع الشهادة قبل التسجيل.</p>
+      </div>
+    </div>
+    <div class="courses" id="courseGrid">
+      <article class="course reveal" data-c="med">
+        <div class="img"><img src="images/course-anesthesia.jpg" alt="طبيب تخدير يراقب مؤشرات المريض أثناء الإجراء"></div>
+        <div class="body">
+          <h3>التخدير الواعي المتوسط</h3>
+          <p>برنامج تطبيقي لتأهيل الكوادر الصحية في التخدير الواعي وفق أفضل الممارسات.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 ساعة</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>مستوى متوسط</span></div>
+          <div class="cfoot"><a href="course-anesthesia.html" class="more">التفاصيل ←</a><a href="course-anesthesia.html#register" class="reg">سجّل الآن</a></div>
+        </div>
+      </article>
+      <article class="course reveal d1" data-c="adm">
+        <div class="img"><img src="images/course-conflict.jpg" alt="محترف أعمال يتحدث مع زميله بثقة"></div>
+        <div class="body">
+          <h3>إدارة النزاعات في بيئة العمل</h3>
+          <p>مهارات تحويل الخلاف إلى تعاون، والتعامل مع المواقف الصعبة بهدوء ووضوح.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>محترف أعمال معتمد</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>متوسط</span></div>
+          <div class="cfoot"><a href="course-conflict.html" class="more">التفاصيل ←</a><a href="course-conflict.html#register" class="reg">سجّل الآن</a></div>
+        </div>
+      </article>
+      <article class="course reveal d2" data-c="adm">
+        <div class="img"><img src="images/course-decision.jpg" alt="محلل يراجع البيانات والمؤشرات"></div>
+        <div class="body">
+          <h3>ديناميكيات اتخاذ القرار</h3>
+          <p>أدوات عملية لاتخاذ قرارات أدق وأسرع اعتماداً على البيانات والتحليل.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>محترف أعمال معتمد</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>متوسط</span></div>
+          <div class="cfoot"><a href="course-decision.html" class="more">التفاصيل ←</a><a href="course-decision.html#register" class="reg">سجّل الآن</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="center" style="margin-top:46px"><a href="programs.html" class="btn btn-dark reveal">كل الدورات (314) <span class="ar">←</span></a></div>
+  </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section id="categories" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker reveal">تصنيفات البرامج</span>
+      <h2 class="title reveal">19 تصنيفًا تغطي احتياج كل قطاع</h2>
+      <p class="sub reveal">من الإدارة والمالية إلى الصحة والأمن السيبراني والطاقة المتجددة. اختر التصنيف لتصفح دوراته.</p>
+    </div>
+    <div class="hcat-grid reveal" id="hcatGrid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding-top:0">
+  <div class="wrap center">
+    <span class="kicker reveal">خدماتنا</span>
+    <h2 class="title reveal">ثلاث ركائز لنجاحك ونجاح مؤسستك</h2>
+    <p class="sub reveal">من التدريب المباشر إلى الاستشارات والشهادات، حلول متكاملة للأفراد والشركات.</p>
+    <div class="bento">
+      <article class="card big reveal">
+        <div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></div>
+          <h3>الدورات التدريبية</h3>
+          <p>حضوري وأونلاين، بالعربية والإنجليزية، مع شهادة لكل متدرب.</p>
+        </div>
+        <a href="programs.html" class="btn btn-primary">استعرض الدورات <span class="ar">←</span></a>
+      </article>
+      <article class="card reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>الاستشارات المهنية</h3>
+        <p>نرافق المؤسسات في تحديد الاحتياج التدريبي وتطوير الكفاءات بمؤشرات قياس واضحة.</p>
+      </article>
+      <article class="card reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15l-6 6V3h12v18z"/><path d="M9 8h6"/></svg></div>
+        <h3>الشهادات والاعتمادات</h3>
+        <p>شهادات تميز ومسارات مهنية تعزز سيرتك الذاتية وفرص ترقيتك.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap split">
+    <div class="photo-wrap reveal">
+      <div class="photo ph"><img src="images/about-saudi.jpg" alt="محترف سعودي يعمل على حاسوبه في مكتبه"></div>
+      <div class="year"><b>2018</b><small>نبني الكفاءات منذ</small></div>
+    </div>
+    <div>
+      <span class="kicker reveal">من نحن</span>
+      <h2 class="title reveal">شريكك في تطوير المهارات المهنية في السعودية</h2>
+      <p class="sub reveal">أوان شركة سعودية للتدريب والاستشارات المحدودة، تأسست عام 2018 لتقديم برامج تطوير مهني تواكب احتياجات سوق العمل في المملكة.</p>
+      <ul class="checks reveal">
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>برامج طبية وإدارية تغطي احتياجات القطاعات المختلفة</li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>محتوى عملي يركز على التطبيق داخل بيئة العمل</li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>فريق من المدربين والمستشارين لتقديم محتوى مهني عملي</li>
+      </ul>
+      <a href="about.html" class="btn btn-primary reveal">تعرّف على أوان <span class="ar">←</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="wrap center">
+    <span class="kicker reveal">لماذا أوان؟</span>
+    <h2 class="title reveal">تعلّم يصنع فرقاً حقيقياً</h2>
+    <p class="sub reveal">نهتم بالنتائج التي يمكن قياسها، لا بالحضور فقط.</p>
+    <div class="why-grid">
+      <div class="why-item tall mint reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><h4>محتوى عملي</h4><p>أمثلة وتمارين مرتبطة ببيئة العمل السعودية.</p></div>
+      <div class="why-item reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h4>قياس النتائج</h4><p>مؤشرات أداء واضحة تربط التدريب بالنتيجة.</p></div>
+      <div class="why-item reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><h4>مرونة في التنفيذ</h4><p>حضوري أو أونلاين، بالعربية أو الإنجليزية.</p></div>
+      <div class="why-item wide reveal d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></div><h4>شهادات معتمدة</h4><p>شهادات تميز تعزز سيرتك وفرصك المهنية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band-sec" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="band reveal" style="background-image:url('images/band.jpg')">
+      <div>
+        <h2>استثمر في فريقك اليوم، واحصد نتائجه غداً</h2>
+        <p>خطط تدريبية مخصصة للمؤسسات، تبدأ بتحليل احتياجك وتنتهي بقياس الأثر.</p>
+        <a href="#contact" class="btn btn-primary">اطلب عرض سعر للمؤسسات <span class="ar">←</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="wrap cert">
+    <div class="cert-box reveal">
+      <div class="seal"><div><b>شهادات<br>التميز</b><small>EXCELLENCE</small></div></div>
+      <h4>شهادات معتمدة تحمل اسمك</h4>
+      <p>كل برنامج يُختتم بشهادة توثّق مهاراتك وتضيف قيمة لملفك المهني.</p>
+    </div>
+    <div>
+      <span class="kicker reveal">الشهادات والاعتمادات</span>
+      <h2 class="title reveal">مسار واضح من التدريب إلى الاعتماد</h2>
+      <p class="sub reveal">كل شهادة مرتبطة بمعيار واضح ومعرفة قابلة للتطبيق.</p>
+      <ol class="steps">
+        <li class="reveal"><span class="n">1</span><div class="c">شهادات التميز<small>في البرامج الطبية والإدارية</small></div></li>
+        <li class="reveal d1"><span class="n">2</span><div class="c">شهادة محترف أعمال معتمد<small>في البرامج الإدارية</small></div></li>
+        <li class="reveal d2"><span class="n">3</span><div class="c">الاعتماد وفق معيار ISO 30401<small>لإدارة المعرفة</small></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients" id="clients">
+  <div class="wrap center">
+    <span class="kicker reveal">شركاؤنا في النجاح</span>
+    <h2 class="title reveal">نفخر بثقة الجهات التي عملنا معها</h2>
+  </div>
+  <div class="strip reveal"><div class="row"><div class="logo-card"><img src="images/partners/saudi-health-commission.png" alt="Saudi Commission for Health Specialties" loading="lazy"></div><div class="logo-card"><img src="images/partners/tvtc.png" alt="Technical and Vocational Training Corporation" loading="lazy"></div><div class="logo-card"><img src="images/partners/arabian-horse-center.png" alt="King Abdulaziz Arabian Horse Center" loading="lazy"></div><div class="logo-card"><img src="images/partners/tga.png" alt="Transport General Authority (TGA)" loading="lazy"></div><div class="logo-card"><img src="images/partners/naif-arab-university.png" alt="Naif Arab University for Security Sciences" loading="lazy"></div><div class="logo-card"><img src="images/partners/king-salman-reserve.png" alt="King Salman bin Abdulaziz Royal Reserve" loading="lazy"></div><div class="logo-card"><img src="images/partners/ministry-of-health.png" alt="Ministry of Health" loading="lazy"></div><div class="logo-card"><img src="images/partners/national-elearning.png" alt="National eLearning Center" loading="lazy"></div><div class="logo-card"><img src="images/partners/momrah.png" alt="وزارة الشؤون البلدية والقروية والإسكان" loading="lazy"></div><div class="logo-card"><img src="images/partners/public-prosecution.png" alt="النيابة العامة" loading="lazy"></div><div class="logo-card"><img src="images/partners/prince-sultan-cardiac.png" alt="مركز الأمير سلطان لمعالجة أمراض وجراحة القلب" loading="lazy"></div><div class="logo-card"><img src="images/partners/ministry-of-defense.png" alt="وزارة الدفاع" loading="lazy"></div><div class="logo-card"><img src="images/partners/border-guard.png" alt="حرس الحدود" loading="lazy"></div><div class="logo-card"><img src="images/partners/red-crescent.png" alt="هيئة الهلال الأحمر السعودي" loading="lazy"></div><div class="logo-card"><img src="images/partners/jubail-university-college.png" alt="كلية الجبيل الجامعية" loading="lazy"></div><div class="logo-card"><img src="images/partners/ng-health-affairs.png" alt="الشؤون الصحية بالحرس الوطني" loading="lazy"></div><div class="logo-card"><img src="images/partners/jouf-university.png" alt="جامعة الجوف" loading="lazy"></div><div class="logo-card"><img src="images/partners/ronesca.png" alt="Ronesca" loading="lazy"></div><div class="logo-card"><img src="images/partners/sae.png" alt="جمعية المهندسين الزراعيين" loading="lazy"></div><div class="logo-card"><img src="images/partners/saudi-health-commission.png" alt="Saudi Commission for Health Specialties" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/tvtc.png" alt="Technical and Vocational Training Corporation" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/arabian-horse-center.png" alt="King Abdulaziz Arabian Horse Center" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/tga.png" alt="Transport General Authority (TGA)" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/naif-arab-university.png" alt="Naif Arab University for Security Sciences" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/king-salman-reserve.png" alt="King Salman bin Abdulaziz Royal Reserve" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/ministry-of-health.png" alt="Ministry of Health" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/national-elearning.png" alt="National eLearning Center" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/momrah.png" alt="وزارة الشؤون البلدية والقروية والإسكان" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/public-prosecution.png" alt="النيابة العامة" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/prince-sultan-cardiac.png" alt="مركز الأمير سلطان لمعالجة أمراض وجراحة القلب" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/ministry-of-defense.png" alt="وزارة الدفاع" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/border-guard.png" alt="حرس الحدود" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/red-crescent.png" alt="هيئة الهلال الأحمر السعودي" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/jubail-university-college.png" alt="كلية الجبيل الجامعية" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/ng-health-affairs.png" alt="الشؤون الصحية بالحرس الوطني" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/jouf-university.png" alt="جامعة الجوف" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/ronesca.png" alt="Ronesca" loading="lazy" aria-hidden="true"></div><div class="logo-card"><img src="images/partners/sae.png" alt="جمعية المهندسين الزراعيين" loading="lazy" aria-hidden="true"></div></div></div>
+  <span class="accr-title reveal">الاعتمادات والشهادات المهنية</span>
+  <div class="strip rev reveal" style="margin-top:26px"><div class="row"><figure class="acc"><img src="images/accr/accr-01.png" alt="CA" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-02.png" alt="GPHR" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-03.png" alt="SHRM-CP" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-04.png" alt="PMP" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-05.png" alt="CISM" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-06.png" alt="ISO 30401:2018" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-07.png" alt="ISO 9001:2015" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-08.png" alt="CAHIMS" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-09.png" alt="CDTP" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-10.png" alt="Certified Professional" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-11.png" alt="CSCP — APICS" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-12.png" alt="ANEXAS" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-13.png" alt="CBP" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-14.png" alt="CISSP" loading="lazy"></figure><figure class="acc"><img src="images/accr/accr-01.png" alt="CA" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-02.png" alt="GPHR" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-03.png" alt="SHRM-CP" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-04.png" alt="PMP" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-05.png" alt="CISM" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-06.png" alt="ISO 30401:2018" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-07.png" alt="ISO 9001:2015" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-08.png" alt="CAHIMS" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-09.png" alt="CDTP" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-10.png" alt="Certified Professional" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-11.png" alt="CSCP — APICS" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-12.png" alt="ANEXAS" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-13.png" alt="CBP" loading="lazy" aria-hidden="true"></figure><figure class="acc"><img src="images/accr/accr-14.png" alt="CISSP" loading="lazy" aria-hidden="true"></figure></div></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker reveal">تواصل معنا</span>
+      <h2 class="title reveal">نساعدك في اختيار الدورة المناسبة</h2>
+      <p class="sub reveal">أرسل طلبك وسيتواصل معك فريقنا لتحديد البرنامج الأنسب لك أو لمؤسستك.</p>
+      <div class="info">
+        <a class="reveal" href="tel:+966112366888"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>الهاتف</small><b>+966 11 236 6888</b></div></a>
+        <a class="reveal" href="tel:+966112364888"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>هاتف إضافي</small><b>+966 11 236 4888</b></div></a>
+        <a class="reveal d1" href="https://wa.me/966566306888"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><div><small>واتساب</small><b>+966 56 630 6888</b></div></a>
+        <a class="reveal d2" href="mailto:info@awan.com.sa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg></span><div><small>البريد الإلكتروني</small><b>info@awan.com.sa</b></div></a>
+        <div class="row reveal d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>المقر</small><b style="direction:rtl">4180 طريق الأمير محمد بن سلمان، حي الربيع، الدور الأول، مكتب 4، الرياض 13316</b></div></div>
+      </div>
+      <div class="socials reveal">
+        <a href="https://www.linkedin.com/company/awan-training" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+        <a href="https://www.instagram.com/awan_tc" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://x.com/awan_tc" target="_blank" rel="noopener" aria-label="إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      </div>
+    </div>
+    <form class="card-form reveal d1" id="leadForm">
+      <h3>طلب تسجيل أو استشارة</h3>
+      <p>املأ البيانات التالية وسنتواصل معك.</p>
+      <div class="fields">
+        <div class="field"><label for="n">الاسم</label><input id="n" required placeholder="اسمك الكامل"></div>
+        <div class="field"><label for="ph">رقم الجوال</label><input id="ph" required type="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></div>
+        <div class="field full"><label for="em">البريد الإلكتروني</label><input id="em" type="email" placeholder="name@company.com" dir="ltr" style="text-align:right"></div>
+        <div class="field full"><label for="ty">الدورة المطلوبة</label>
+          <select id="ty">
+            <option>التخدير الواعي المتوسط</option>
+            <option>إدارة النزاعات في بيئة العمل</option>
+            <option>ديناميكيات اتخاذ القرار</option>
+            <option>القيادة خلال التغيير</option>
+            <option>تحقيق النجاح الإداري</option>
+            <option>تحفيز الموظفين</option>
+            <option>برنامج تدريبي للمؤسسة</option>
+            <option>استشارة مهنية</option>
+          </select>
+        </div>
+        <div class="field full"><label for="msg">تفاصيل إضافية</label><textarea id="msg" placeholder="اكتب احتياجك باختصار"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+      <p class="form-ok" id="ok">تم استلام طلبك، شكراً لك. سنتواصل معك قريباً.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="images/logo-white.png" alt="أوان">
+        <p>شركة أوان للتدريب والاستشارات المحدودة، شركة سعودية متخصصة في الدورات التدريبية والاستشارات المهنية منذ 2018.</p>
+      </div>
+      <div>
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="programs.html">الدورات التدريبية</a></li>
+          <li><a href="#certificates">الشهادات</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>معلومات التواصل</h5>
+        <ul>
+          <li dir="ltr" style="text-align:right">+966 11 236 6888</li>
+          <li dir="ltr" style="text-align:right">+966 11 236 4888</li>
+          <li dir="ltr" style="text-align:right">info@awan.com.sa</li>
+          <li>طريق الأمير محمد بن سلمان، حي الربيع، الرياض</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-band">
+      <div class="ib-item">
+        <img src="images/pay/cr-emblem.png" alt="السجل التجاري">
+        <div><small>السجل التجاري</small><b>7005381517</b></div>
+      </div>
+      <div class="ib-item">
+        <img src="images/pay/vat-badge.png" alt="ضريبة القيمة المضافة">
+        <div><small>ضريبة القيمة المضافة</small><b>302104125400003</b></div>
+      </div>
+      <div class="ib-item pays">
+        <small>طرق الدفع</small>
+        <div class="pay-row">
+          <img src="images/pay/pay-mada.png" alt="مدى"><img src="images/pay/pay-visa.png" alt="Visa"><img src="images/pay/pay-mastercard.png" alt="Mastercard"><img src="images/pay/pay-tabby.png" alt="تابي"><img src="images/pay/pay-tamara.png" alt="تمارا"><img src="images/pay/pay-cash.svg" alt="نقدي">
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 أوان للتدريب والاستشارات. جميع الحقوق محفوظة.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966566306888" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4z"/></svg></a>
+
+<script src="js/courses.js"></script>
+<script>
+{
+// category tiles
+(function(){const C=window.AWAN_CATS||[],A=window.AWAN_COURSES||[],n={};A.forEach(x=>{const p=x[0].split('-')[0];n[p]=(n[p]||0)+1;});
+const g=document.getElementById('hcatGrid');if(g)g.innerHTML=C.map(c=>'<a class="hcat" href="programs.html?cat='+c.c+'"><img src="'+c.i+'" alt="" loading="lazy"><span><b>'+c.n+'</b><small>'+n[c.c]+' دورة</small></span></a>').join('');
+// preselect a course from ?course=CODE
+const code=new URLSearchParams(location.search).get('course');const x=code&&A.find(y=>y[0]===code);
+if(x){const sel=document.getElementById('ty'),o=document.createElement('option');o.textContent=x[1]+' ('+x[0]+')';sel.insertBefore(o,sel.firstChild);sel.selectedIndex=0;}
+})();
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const countUp=el=>{const to=+el.dataset.to;if(reduce){el.textContent=(el.dataset.pre||'')+to.toLocaleString('en-US');return}const t0=performance.now(),dur=1400;
+  const step=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=(el.dataset.pre||'')+Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!('IntersectionObserver' in window)){window.IntersectionObserver=class{constructor(cb){this.cb=cb}observe(el){this.cb([{isIntersecting:true,target:el}])}unobserve(){}disconnect(){}}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.cnt').forEach(countUp);io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.cnt').forEach(c=>c.textContent=(c.dataset.pre||'')+'0');
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');}),1500);
+
+
+// course filter
+const tabs=[...document.querySelectorAll('.tab')],cards=[...document.querySelectorAll('#courseGrid .course')];
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>{x.classList.toggle('active',x===t);x.setAttribute('aria-selected',x===t)});
+  cards.forEach(c=>c.classList.toggle('hide',t.dataset.f!=='all'&&c.dataset.c!==t.dataset.f));
+}));
+
+// scroll marker
+const rail=document.getElementById('railFill'),bubble=document.getElementById('railBubble'),label=document.getElementById('railLabel'),railBox=document.querySelector('.rail');
+const sections=[...document.querySelectorAll('section[id]')];
+const names={home:'الرئيسية',courses:'الدورات',categories:'التصنيفات',services:'خدماتنا',about:'من نحن',certificates:'الشهادات',clients:'عملاؤنا',contact:'تواصل معنا'};
+let ticking=false;
+const onScroll=()=>{
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;
+    const p=Math.min(1,Math.max(0,y/Math.max(1,max)));
+    rail.style.height=(p*100)+'%';bubble.style.top=(p*railBox.offsetHeight)+'px';
+    let cur='home';sections.forEach(s=>{if(s.getBoundingClientRect().top<window.innerHeight*0.45)cur=s.id;});
+    label.textContent=names[cur]||'أوان';
+    ticking=false;
+  });
+};
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset();});
+}
+</script>
+<!--awan:boot--><script src="js/awan-config.js" defer></script><script src="js/awan-core.js" defer></script><script src="js/awan-boot.js" defer></script><!--/awan:boot-->
+</body>
+</html>

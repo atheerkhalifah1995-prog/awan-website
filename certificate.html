@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحقق من شهادة | أوان للتدريب</title>
+<meta name="claude:search" content="Arabic certificate page for Awan Training: shows a course completion certificate by its code so anyone can verify it, with print support.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/awan-app.css">
+</head>
+<body>
+<div class="page" id="pg"><div class="empty">جار التحميل…</div></div>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script>
+{
+  const A = window.Awan, esc = A.esc, pg = document.getElementById('pg');
+  const form = (msg) => '<div class="card" style="max-width:560px;margin:30px auto"><h2>التحقق من شهادة أوان</h2><p class="muted small" style="margin:6px 0 16px">اكتب رمز الشهادة المطبوع أسفلها.</p>' + (msg ? '<div class="err-box">' + esc(msg) + '</div>' : '') + '<form id="vf" class="row"><input class="in ltr" name="c" placeholder="AWN-XXXXXXX" required style="flex:1"><button class="btn b-pri">تحقق</button></form></div>';
+  async function show() {
+    const code = A.hashArg().trim().toUpperCase();
+    if (!code) { pg.innerHTML = form(); bind(); return; }
+    let c = null;
+    try { c = A.live ? await A.rpc('verify_certificate', { p_code: code }) : (await A.db.list('certificates', { eq: { code } }))[0]; } catch (e) { console.warn(e); }
+    if (!c) { pg.innerHTML = form('لم نجد شهادة بهذا الرمز. تأكد من كتابته كما هو.'); bind(); return; }
+    pg.innerHTML = '<div class="row" style="justify-content:space-between;margin-bottom:14px" data-noprint><span class="badge bg-g">' + A.icon('check') + 'شهادة صحيحة صادرة من أوان</span><button class="btn b-ink b-sm" id="pr">طباعة أو حفظ PDF</button></div>' +
+      '<div class="cert"><img src="images/logo-white.png" alt="أوان" class="lg"><small>شهادة إتمام دورة تدريبية</small><p>تشهد شركة أوان للتدريب والاستشارات بأن</p><h1 data-n></h1><p>أتم بنجاح الدورة التدريبية</p><h2 data-t></h2><div class="ft"><div><small>تاريخ الإصدار</small><b>' + esc(A.fmtDate(c.issued_at)) + '</b></div><div><small>رمز التحقق</small><b class="ltr">' + esc(c.code) + '</b></div></div></div>';
+    pg.querySelector('[data-n]').textContent = c.full_name; pg.querySelector('[data-t]').textContent = c.course_title;
+    document.getElementById('pr').onclick = () => { try { window.print(); } catch (e) {} };
+  }
+  function bind() { const f = document.getElementById('vf'); if (f) f.onsubmit = (e) => { e.preventDefault(); location.hash = f.c.value.trim().toUpperCase(); }; }
+  (async () => { await A.shell(''); addEventListener('hashchange', show); show(); })().catch(A.fail);
+}
+</script>
+</body>
+</html>

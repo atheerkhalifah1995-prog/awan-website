@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قاعة التعلم | منصة أوان</title>
+<meta name="claude:search" content="Arabic RTL course player for the Awan Training platform: a syllabus list beside a lesson stage that plays videos, shows written lessons, files and links, runs short quizzes with instant scoring, and tracks the learner's progress toward a certificate.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/awan-app.css">
+</head>
+<body>
+<div class="page" id="pg"><div class="empty">جار التحميل…</div></div>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script src="js/awan-content.js"></script>
+<script>
+{
+  const A = window.Awan, K = A.content, esc = A.esc, $ = (s) => document.querySelector(s);
+  let me, c, en, P, cur, full;
+  const code = (A.qs('c') || A.hashArg().split('/')[0] || '').toUpperCase();
+
+  async function load() {
+    P = await K.progress(me.id, code);
+    if (!full) P.lessons = P.lessons.filter((l) => l.is_preview);
+  }
+  function shell() {
+    $('#pg').innerHTML = '<div class="ph-head"><div><span class="tiny muted">' + esc(A.catOf(code).n) + ' · <span class="ltr">' + esc(code) + '</span></span><h1></h1></div><div style="min-width:240px"><div class="row small" style="justify-content:space-between"><span>تقدمك</span><b id="pct">' + P.pct + '%</b></div><div class="prog" style="margin-top:6px"><span id="pbar" style="width:' + P.pct + '%"></span></div></div></div>' +
+      (full ? '' : '<div class="ok-box">أنت تشاهد الدروس المجانية فقط. <a href="account.html#browse"><b>اطلب التسجيل</b></a> لفتح الدورة كاملة.</div>') +
+      '<div class="player"><nav class="syl" id="syl"></nav><article class="stage" id="stg"></article></div>';
+    $('#pg h1').textContent = c.title;
+  }
+  function syl() {
+    $('#syl').innerHTML = '<div class="hd"><b class="fh" style="color:var(--ink)">محتوى الدورة</b><div class="tiny muted">' + P.lessons.length + ' درس · ' + P.lessons.reduce((t, l) => t + (Number(l.duration_min) || 0), 0) + ' دقيقة</div></div>' +
+      (P.lessons.length ? P.lessons.map((l, i) => '<a href="#' + esc(code) + '/' + esc(l.id) + '" class="' + (cur && cur.id === l.id ? 'on ' : '') + (P.done.has(l.id) ? 'done' : '') + '"><span class="n">' + (P.done.has(l.id) ? '✓' : i + 1) + '</span><span><b style="display:block;font-weight:600">' + esc(l.title) + '</b><span class="tiny muted">' + esc(K.kinds[l.kind] ? K.kinds[l.kind][0] : '') + (l.duration_min ? ' · ' + esc(l.duration_min) + ' د' : '') + '</span></span></a>').join('') : '<div class="empty small">لم يضف المدرب دروسا بعد</div>');
+  }
+  async function stage() {
+    const s = $('#stg');
+    if (!cur) { s.innerHTML = '<div class="bd empty"><b>لا توجد دروس بعد</b>يضيف المدرب المحتوى من مساحة المدرب.</div>'; return; }
+    const l = cur, i = P.lessons.indexOf(l), nx = P.lessons[i + 1];
+    let med = '';
+    if (l.kind === 'video' && K.safeUrl(l.url)) { const e = K.embed(l.url); med = '<div class="med">' + (e.type === 'iframe' ? '<iframe src="' + esc(e.src) + '" allow="fullscreen; picture-in-picture" allowfullscreen title="' + esc(l.title) + '"></iframe>' : '<video src="' + esc(e.src) + '" controls playsinline preload="metadata"></video>') + '</div>'; }
+    let inner = '<span class="badge">' + A.icon(K.kinds[l.kind] ? K.kinds[l.kind][1] : 'file') + esc(K.kinds[l.kind] ? K.kinds[l.kind][0] : '') + '</span><h2 style="margin:10px 0 14px">' + esc(l.title) + '</h2>';
+    if (l.kind === 'quiz') {
+      const qs = await K.quizOf(l);
+      inner += '<form id="qf">' + qs.map((q, qi) => '<div class="q"><b>' + (qi + 1) + '. ' + esc(q.q) + '</b>' + q.o.map((o, oi) => '<label><input type="radio" name="q' + qi + '" value="' + oi + '"> ' + esc(o) + '</label>').join('') + '</div>').join('') + '<div class="row"><button class="btn b-pri">إرسال الإجابات</button><span id="qr" class="fh" style="color:var(--ink)"></span></div></form>';
+    } else {
+      if (l.body) inner += '<div class="txt"></div>';
+      if ((l.kind === 'pdf' || l.kind === 'link') && K.safeUrl(l.url)) inner += '<p style="margin-top:16px"><a class="btn b-ink" target="_blank" rel="noopener" href="' + esc(l.url) + '">' + A.icon(l.kind === 'pdf' ? 'file' : 'link') + (l.kind === 'pdf' ? 'فتح الملف' : 'فتح الرابط') + '</a></p>' + (l.kind === 'pdf' && A.live ? '<iframe src="' + esc(l.url) + '" title="' + esc(l.title) + '" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;margin-top:14px"></iframe>' : '');
+      inner += '<div class="row" style="margin-top:22px">' + (full ? (P.done.has(l.id) ? '<span class="badge bg-g">' + A.icon('check') + 'أنهيت هذا الدرس</span>' : '<button class="btn b-pri" id="done">' + A.icon('check') + 'أنهيت الدرس</button>') : '') + '<span class="sp"></span>' + (nx ? '<a class="btn b-line" href="#' + esc(code) + '/' + esc(nx.id) + '">الدرس التالي</a>' : '') + '</div>';
+    }
+    s.innerHTML = med + '<div class="bd">' + inner + '</div>';
+    const t = s.querySelector('.txt'); if (t) t.textContent = l.body;
+    const d = s.querySelector('#done');
+    if (d) d.onclick = async () => { d.disabled = true; try { P = Object.assign(P, await K.markDone(me, l)); if (!full) P.lessons = P.lessons.filter((x) => x.is_preview); after(); if (nx) location.hash = code + '/' + nx.id; else { syl(); stage(); } } catch (e) { A.fail(e); d.disabled = false; } };
+    const qf = s.querySelector('#qf');
+    if (qf) qf.onsubmit = async (e) => {
+      e.preventDefault(); const qs = await K.quizOf(l);
+      const ans = qs.map((q, qi) => { const r = qf.querySelector('input[name=q' + qi + ']:checked'); return r ? +r.value : -1; });
+      if (ans.includes(-1)) { A.toast('أجب عن كل الأسئلة', true); return; }
+      if (!full) { A.toast('سجّل في الدورة لحفظ نتيجتك', true); return; }
+      try {
+        const r = await K.submitQuiz(l, ans, me);
+        const key = r.key || [];
+        qf.querySelectorAll('.q').forEach((el, qi) => { if (key[qi] == null) return; el.querySelectorAll('label').forEach((lb, oi) => { if (oi === Number(key[qi])) lb.classList.add('right'); else if (oi === ans[qi]) lb.classList.add('wrong'); }); });
+        const ok = r.score / Math.max(1, r.total) >= 0.6;
+        $('#qr').textContent = 'نتيجتك ' + r.score + ' من ' + r.total + (ok ? '. أحسنت!' : '. تحتاج 60% للنجاح، حاول مرة أخرى.');
+        if (ok) { P = Object.assign(P, await K.markDone(me, l)); after(); }
+      } catch (er) { A.fail(er); }
+    };
+  }
+  async function after() {
+    $('#pct').textContent = P.pct + '%'; $('#pbar').style.width = P.pct + '%'; syl();
+    if (P.pct === 100 && en) {
+      if (c.mode === 'self' && en.status !== 'completed') { try { await K.issueCert(en, me, c); en.status = 'completed'; A.toast('مبروك! صدرت شهادتك وتجدها في صفحة شهاداتي'); } catch (e) { A.fail(e); } }
+      else if (en.status !== 'completed') A.toast('أنهيت كل الدروس. يصدر المدرب شهادتك بعد تأكيد الإتمام');
+    }
+  }
+  async function route() {
+    const id = A.hashArg().split('/')[1];
+    cur = P.lessons.find((l) => l.id === id) || P.lessons.find((l) => !P.done.has(l.id)) || P.lessons[0];
+    syl(); await stage();
+  }
+  (async () => {
+    me = await A.require();
+    await A.shell('account.html');
+    c = await A.course(code);
+    if (!c) { $('#pg').innerHTML = '<div class="card empty"><b>الدورة غير موجودة</b><a class="btn b-pri" style="margin-top:12px" href="account.html#courses">دوراتي</a></div>'; return; }
+    en = (await A.db.list('enrollments', { eq: { user_id: me.id, course_code: code } }))[0];
+    full = me.role === 'admin' || (en && (en.status === 'active' || en.status === 'completed'));
+    if (!full && me.role === 'trainer') full = (await A.db.list('sessions', { eq: { trainer_id: me.id, course_code: code } })).length > 0;
+    await load(); shell();
+    addEventListener('hashchange', route); route();
+  })().catch(A.fail);
+}
+</script>
+</body>
+</html>

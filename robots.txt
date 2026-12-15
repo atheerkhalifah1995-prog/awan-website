@@ -1,0 +1,175 @@
+# أوان للتدريب والاستشارات
+# مرحبًا بمحركات البحث ومساعدات الذكاء الاصطناعي. ملخص الموقع: /llms.txt
+
+User-agent: GPTBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Claude-User
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: anthropic-ai
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Perplexity-User
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Bingbot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Googlebot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: CCBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: meta-externalagent
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: Amazonbot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: DuckAssistBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: YouBot
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+User-agent: *
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /learn.html
+Disallow: /live.html
+Disallow: /certificate.html
+Allow: /
+
+Sitemap: https://awan.com.sa/sitemap.xml

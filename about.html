@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من نحن | أوان للتدريب والاستشارات</title>
+<meta name="claude:search" content="Arabic RTL about page for Awan Training and Consultancy in Riyadh, Saudi Arabia, in purple, teal and mint brand colours. Company overview, TVTC rating, vision and mission, five goals, six services, six-step method, seven international accreditation partners, a grid of 19 partner logos and contact details with social links.">
+<meta name="description" content="شركة أوان للتدريب والاستشارات: خدمات تدريبية واستشارية متكاملة للجهات الحكومية والخاصة في المملكة، برؤية تتوافق مع رؤية 2030، مع اعتمادات وشراكات دولية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#28857A;--teal-d:#1F6E65;--ink:#484393;--ink-2:#535063;--mist:#F3F2FA;--line:#E2E0F0;--mint:#8CD1BE;--bg:#F9F8FD;--radius:24px;--shadow:0 18px 50px -20px rgba(72,67,147,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(72,67,147,.94);backdrop-filter:blur(10px);padding:10px 0;box-shadow:0 10px 30px -15px rgba(0,0,0,.4)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand img{height:42px;width:auto}
+.menu{display:flex;gap:26px;list-style:none;align-items:center}
+.menu a{color:#fff;font-weight:500;font-size:16px;opacity:.92;position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .25s,background .25s;border:0;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 12px 26px -12px rgba(100,177,157,.9)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--teal-d)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2E2A66}
+@media(max-width:960px){.menu{display:none}}
+
+.page-hero{position:relative;padding:160px 0 110px;color:#fff;overflow:hidden;background:linear-gradient(120deg,#2E2A66 0%,#484393 60%,#3A3680 100%)}
+.page-hero .bgimg{position:absolute;inset:0;background:url('images/about-saudi.jpg') center/cover;opacity:.22;transform:translateY(var(--py,0px));will-change:transform}
+.page-hero .wrap{position:relative;z-index:2}
+.crumb{font-size:15px;opacity:.8;margin-bottom:18px}
+.crumb a{color:var(--mint)}
+.page-hero h1{font-size:clamp(38px,5vw,62px);font-weight:800;line-height:1.2;margin-bottom:18px}
+.page-hero h1 span{color:var(--mint)}
+.page-hero p{font-size:20px;opacity:.92;max-width:680px}
+
+section.block{padding:90px 0}
+section.block.alt{background:var(--mist)}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--teal-d);background:var(--mist);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.alt .kicker{background:#fff}
+h2.title{font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1.3;margin-bottom:18px}
+.lead{font-size:19px;color:var(--ink-2);max-width:760px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split .img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.split .img img{width:100%;height:100%;object-fit:cover}
+.split p{font-size:18px;color:var(--ink-2);margin-bottom:14px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;box-shadow:0 10px 30px -22px rgba(72,67,147,.35);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .num{font-size:34px;font-weight:800;color:var(--teal);line-height:1}
+.card h3{font-size:22px;font-weight:800;margin:16px 0 10px}
+.card p{color:var(--ink-2);font-size:17px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.stat{border-inline-start:4px solid var(--teal);padding:6px 20px;background:#fff;border-radius:14px}
+.stat b{display:block;font-size:30px;font-weight:800;color:var(--ink)}
+.stat span{color:var(--ink-2);font-size:17px}
+
+.cta{background:linear-gradient(120deg,#484393,#3A3680);color:#fff;border-radius:var(--radius);padding:56px 48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.cta p{opacity:.9;font-size:18px;margin-top:6px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+footer{background:var(--ink);color:#fff;padding:60px 0 40px;text-align:center}
+footer img{height:56px;margin:0 auto 18px;width:auto}
+footer p{opacity:.85;font-size:16px;margin-bottom:6px}
+footer a{color:var(--mint)}
+
+.wa{position:fixed;inset-inline-start:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.wa svg{width:30px;height:30px}
+
+@media(max-width:900px){.split{grid-template-columns:1fr}.cards,.stats{grid-template-columns:1fr}.cards[style]{grid-template-columns:1fr!important}.cta{padding:40px 28px}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-top:40px}
+.plogo{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.plogo img{height:64px;width:auto;max-width:100%;object-fit:contain}
+.plogo figcaption{font-size:14px;color:var(--ink-2);line-height:1.5}
+.socials{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.socials a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;color:var(--ink);transition:.25s}
+.socials a:hover{background:var(--teal);color:#fff}
+.socials svg{width:20px;height:20px}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}.plogo{padding:14px 8px}.plogo img{height:50px}.plogo figcaption{font-size:12px}}
+@media(max-width:900px){.cards[style*="repeat(2"]{grid-template-columns:1fr!important}}
+</style>
+<link rel="stylesheet" href="css/awan-ui.css">
+<link rel="stylesheet" href="css/awan-sub.css">
+<!--awan:seo-->
+<link rel="canonical" href="https://awan.com.sa/about.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أوان للتدريب والاستشارات">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="من نحن | أوان للتدريب والاستشارات">
+<meta property="og:description" content="شركة أوان للتدريب والاستشارات: خدمات تدريبية واستشارية متكاملة للجهات الحكومية والخاصة في المملكة، برؤية تتوافق مع رؤية 2030، مع اعتمادات وشراكات دولية.">
+<meta property="og:url" content="https://awan.com.sa/about.html">
+<meta property="og:image" content="https://awan.com.sa/images/about-saudi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awan_tc">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://awan.com.sa/#org","name":"شركة أوان للتدريب والاستشارات المحدودة","alternateName":["Awan Training & Consulting","أوان للتدريب"],"url":"https://awan.com.sa/","logo":"https://awan.com.sa/images/logo-white.png","email":"info@awan.com.sa","telephone":["+966112366888","+966112364888"],"foundingDate":"2018","address":{"@type":"PostalAddress","streetAddress":"4180 طريق الأمير محمد بن سلمان، حي الربيع، الدور الأول، مكتب 4","addressLocality":"الرياض","postalCode":"13316","addressCountry":"SA"},"areaServed":"SA","sameAs":["https://www.linkedin.com/company/awan-training","https://www.instagram.com/awan_tc","https://x.com/awan_tc"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+966566306888","availableLanguage":["ar","en"]}]},{"@type":"AboutPage","url":"https://awan.com.sa/about.html","name":"من نحن | أوان للتدريب والاستشارات","inLanguage":"ar","about":{"@id":"https://awan.com.sa/#org"}}]}</script>
+<!--/awan:seo-->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><img src="images/logo-white.png" alt="أوان"></a>
+    <ul class="menu">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html" class="on">من نحن</a></li>
+      <li><a href="programs.html">الدورات</a></li>
+      <li><a href="index.html#certificates">الشهادات</a></li>
+      <li><a href="index.html#contact">تواصل معنا</a></li>
+    </ul>
+    <a href="index.html#contact" class="btn btn-primary" style="padding:11px 22px;font-size:15px">سجّل الآن</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="bgimg" id="bgimg"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">الرئيسية</a> / من نحن</p>
+    <h1>شركة <span>أوان</span> للتدريب والاستشارات</h1>
+    <p>خدمات تدريبية واستشارية متكاملة للجهات الحكومية والشركات العامة والخاصة في المملكة العربية السعودية وخارجها، بما يحقق رؤية المملكة 2030.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker">من نحن</span>
+      <h2 class="title">تدريب واستشارات تنمّي الكوادر وتطوّر الأداء</h2>
+      <p>تقدم شركة أوان خدمات تدريبية واستشارية متكاملة لجميع الهيئات الحكومية والشركات العامة والخاصة في المملكة العربية السعودية وخارجها، في المجالات الصحية والتربوية والإدارية والفنية والمالية والقانونية، بهدف تنمية القوى العاملة وإعداد الكوادر داخل المؤسسات بما ينعكس على أداء العمل.</p>
+      <p>منذ تأسيسه عام 2018 تراكمت لدينا خبرة واسعة في تقديم خدمات التدريب والاستشارات الإدارية والصحية.</p>
+      <p>حصلت الشركة على تصنيف متميز من المؤسسة العامة للتدريب التقني والمهني، واختيرت ضمن أفضل خمس شركات للتدريب والاستشارات في المملكة بناءً على معايير جودة التدريب لعام 2022.</p>
+    </div>
+    <div class="img reveal d1"><img src="images/about-saudi.jpg" alt="بيئة تدريبية في المملكة العربية السعودية"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">رؤيتنا ورسالتنا</span>
+      <h2 class="title">ما نسعى إليه وكيف نحققه</h2>
+    </div>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card reveal"><div class="num">رؤيتنا</div><p style="margin-top:14px">أن تكون شركتنا أفضل الرواد في تدريب الكوادر البشرية وفق منظومة شاملة تحقق المعايير العالمية، وتتوافق مع رؤية المملكة العربية السعودية 2030.</p></div>
+      <div class="card reveal d1"><div class="num">رسالتنا</div><p style="margin-top:14px">تقديم برامج تدريبية وخدمات استشارية على مستوى عالمي من خلال مجموعة من المتخصصين والخبراء والشركاء الدوليين.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">أهدافنا</span><h2 class="title">خمسة أهداف توجّه عملنا</h2></div>
+    <div class="cards"><div class="card reveal"><div class="num">01</div><h3>برامج معتمدة</h3><p>تقديم خدمات وبرامج تدريبية معتمدة عبر تعاون استراتيجي مع المعاهد العلمية والجامعات داخل المملكة وخارجها ومع شركاء دوليين.</p></div><div class="card reveal d1"><div class="num">02</div><h3>مناهج علمية</h3><p>اتباع المناهج العلمية في تصميم البرامج التدريبية، ومواكبة التطورات في خدمات التدريب بجميع القطاعات.</p></div><div class="card reveal d2"><div class="num">03</div><h3>معايير الجودة</h3><p>تطبيق معايير الجودة من خلال خبراء واستشاريين، لتلبية احتياجات المؤسسات العامة والخاصة.</p></div><div class="card reveal"><div class="num">04</div><h3>شراكات فاعلة</h3><p>عقد شراكات مع الجهات الحكومية والخاصة لتحقيق أكبر قدر من الاستفادة وتبادل الخبرات.</p></div><div class="card reveal d1"><div class="num">05</div><h3>كفاءات وطنية</h3><p>إعداد كفاءات وطنية في مختلف المجالات تلبي احتياجات القطاعات في المملكة العربية السعودية.</p></div></div>
+  </div>
+</section>
+
+<section class="block alt" id="services">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">خدماتنا</span><h2 class="title">تدريب واستشارات وبحوث وفعاليات</h2></div>
+    <div class="cards"><div class="card reveal"><div class="num">01</div><h3>تصميم البرامج وتنفيذها</h3><p>تصميم وتنفيذ ومتابعة البرامج التدريبية في المجالات الصحية والفنية والإدارية والأمنية والتقنية والمالية.</p></div><div class="card reveal d1"><div class="num">02</div><h3>برامج معتمدة دوليًا</h3><p>تقديم برامج تدريبية معتمدة دوليًا في كثير من التخصصات.</p></div><div class="card reveal d2"><div class="num">03</div><h3>تأهيل المؤسسات للجودة</h3><p>تأهيل المؤسسات للحصول على شهادات الاعتماد في مجال الجودة من خلال خطط تدريبية محكمة.</p></div><div class="card reveal"><div class="num">04</div><h3>البحوث والدراسات</h3><p>إعداد البحوث والدراسات، وتصميم الاستبيانات وتنفيذها وتحليلها بأساليب حديثة.</p></div><div class="card reveal d1"><div class="num">05</div><h3>الاستشارات المتخصصة</h3><p>استشارات إدارية وتقنية وتسويقية ومالية وفنية في مختلف المجالات، يقدمها خبراء متخصصون.</p></div><div class="card reveal d2"><div class="num">06</div><h3>المؤتمرات والفعاليات</h3><p>تنظيم المؤتمرات والندوات والدورات والفعاليات داخل المملكة العربية السعودية.</p></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="reveal" style="max-width:760px"><span class="kicker">منهجية أعمالنا</span><h2 class="title">ست خطوات من الاحتياج إلى الأثر</h2><p class="lead">منهجية عمل واضحة تضمن تلبية احتياجات العملاء وتحقيق التميز.</p></div>
+    <div class="cards"><div class="card reveal"><div class="num">01</div><h3>تحليل الاحتياجات</h3><p>تقييم دقيق لاحتياجات العملاء قبل بدء التدريب، عبر الاستبيانات والمقابلات وجمع المعلومات.</p></div><div class="card reveal d1"><div class="num">02</div><h3>تصميم البرامج</h3><p>تصميم البرامج والحقائب التدريبية بناءً على نتائج تحليل الاحتياجات، بما يحقق أهداف المتدربين.</p></div><div class="card reveal d2"><div class="num">03</div><h3>تنفيذ البرامج</h3><p>تقديم البرامج التدريبية والاستشارات بمهنية عالية، بمنهجيات وأدوات تعليمية تناسب طبيعة المتدربين.</p></div><div class="card reveal"><div class="num">04</div><h3>تقييم الأداء</h3><p>قياس تطور المتدربين وفق معايير محددة، مع اختبارات قبلية وبعدية وقياس أثر التدريب في العمل.</p></div><div class="card reveal d1"><div class="num">05</div><h3>تحسين الجودة</h3><p>الاستناد إلى نتائج التقييم لتطوير البرامج وتحسين جودتها باستمرار.</p></div><div class="card reveal d2"><div class="num">06</div><h3>تطوير المواد التدريبية</h3><p>مواد تفاعلية تشمل الوسائط المتعددة والألعاب التعليمية والمحاكاة، لتجربة تعلم أعمق.</p></div></div>
+  </div>
+</section>
+
+<section class="block alt" id="accreditations">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">اعتماداتنا وشراكاتنا الدولية</span><h2 class="title">شركاء دوليون في التدريب والاعتماد</h2></div>
+    <div class="cards"><div class="card reveal"><h3 dir="ltr" style="margin-top:0;text-align:right">GInI</h3><p>الأكاديمية العالمية للابتكار، جهة دولية في الشهادات المهنية واعتماد الأعمال في مجال قيادة الابتكار.</p></div><div class="card reveal d1"><h3 dir="ltr" style="margin-top:0;text-align:right">HIMSS</h3><p>مجتمع نظم المعلومات وإدارة الرعاية الصحية، مؤسسة عالمية غير ربحية تطور القطاع الصحي بقوة المعلومات والتقنية.</p></div><div class="card reveal d2"><h3 dir="ltr" style="margin-top:0;text-align:right">GHA</h3><p>معهد الوصول إلى الصحة العالمية، يدرّب الممرضين وأخصائيي الرعاية الصحية على أفضل الممارسات، ومنها الرعاية الصحية عن بُعد.</p></div><div class="card reveal"><h3 dir="ltr" style="margin-top:0;text-align:right">EF</h3><p>مؤسسة التعليم أولًا، مؤسسة تعليمية دولية متخصصة في التدريب اللغوي والسفر التعليمي.</p></div><div class="card reveal d1"><h3 dir="ltr" style="margin-top:0;text-align:right">EC-Council</h3><p>المجلس الدولي لمستشاري التجارة الإلكترونية، جهة إصدار شهادات الأمن السيبراني ومنها الهاكر الأخلاقي المعتمد CEH.</p></div><div class="card reveal d2"><h3 dir="ltr" style="margin-top:0;text-align:right">American Heart Association</h3><p>جمعية القلب الأمريكية، تعنى برعاية مرضى القلب عبر البحث العلمي وتدريب الكوادر.</p></div><div class="card reveal"><h3 dir="ltr" style="margin-top:0;text-align:right">CII</h3><p>معهد التأمين القانوني، هيئة مهنية رئيسية في التأمين والتخطيط المالي وشهاداتهما الدولية.</p></div></div>
+  </div>
+</section>
+
+<section class="block" id="partners">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">شركاء النجاح</span><h2 class="title">جهات وثقت في أوان</h2></div>
+    <div class="pgrid reveal"><figure class="plogo"><img src="images/partners/saudi-health-commission.png" alt="الهيئة السعودية للتخصصات الصحية" loading="lazy"><figcaption>الهيئة السعودية للتخصصات الصحية</figcaption></figure><figure class="plogo"><img src="images/partners/tvtc.png" alt="المؤسسة العامة للتدريب التقني والمهني" loading="lazy"><figcaption>المؤسسة العامة للتدريب التقني والمهني</figcaption></figure><figure class="plogo"><img src="images/partners/ministry-of-health.png" alt="وزارة الصحة" loading="lazy"><figcaption>وزارة الصحة</figcaption></figure><figure class="plogo"><img src="images/partners/ministry-of-defense.png" alt="وزارة الدفاع" loading="lazy"><figcaption>وزارة الدفاع</figcaption></figure><figure class="plogo"><img src="images/partners/momrah.png" alt="وزارة الشؤون البلدية والقروية والإسكان" loading="lazy"><figcaption>وزارة الشؤون البلدية والقروية والإسكان</figcaption></figure><figure class="plogo"><img src="images/partners/public-prosecution.png" alt="النيابة العامة" loading="lazy"><figcaption>النيابة العامة</figcaption></figure><figure class="plogo"><img src="images/partners/border-guard.png" alt="حرس الحدود" loading="lazy"><figcaption>حرس الحدود</figcaption></figure><figure class="plogo"><img src="images/partners/red-crescent.png" alt="هيئة الهلال الأحمر السعودي" loading="lazy"><figcaption>هيئة الهلال الأحمر السعودي</figcaption></figure><figure class="plogo"><img src="images/partners/ng-health-affairs.png" alt="الشؤون الصحية بالحرس الوطني" loading="lazy"><figcaption>الشؤون الصحية بالحرس الوطني</figcaption></figure><figure class="plogo"><img src="images/partners/prince-sultan-cardiac.png" alt="مركز الأمير سلطان لمعالجة أمراض وجراحة القلب" loading="lazy"><figcaption>مركز الأمير سلطان لمعالجة أمراض وجراحة القلب</figcaption></figure><figure class="plogo"><img src="images/partners/tga.png" alt="الهيئة العامة للنقل" loading="lazy"><figcaption>الهيئة العامة للنقل</figcaption></figure><figure class="plogo"><img src="images/partners/naif-arab-university.png" alt="جامعة نايف العربية للعلوم الأمنية" loading="lazy"><figcaption>جامعة نايف العربية للعلوم الأمنية</figcaption></figure><figure class="plogo"><img src="images/partners/national-elearning.png" alt="المركز الوطني للتعليم الإلكتروني" loading="lazy"><figcaption>المركز الوطني للتعليم الإلكتروني</figcaption></figure><figure class="plogo"><img src="images/partners/king-salman-reserve.png" alt="محمية الملك سلمان بن عبدالعزيز الملكية" loading="lazy"><figcaption>محمية الملك سلمان بن عبدالعزيز الملكية</figcaption></figure><figure class="plogo"><img src="images/partners/arabian-horse-center.png" alt="مركز الملك عبدالعزيز للخيل العربية الأصيلة" loading="lazy"><figcaption>مركز الملك عبدالعزيز للخيل العربية الأصيلة</figcaption></figure><figure class="plogo"><img src="images/partners/jouf-university.png" alt="جامعة الجوف" loading="lazy"><figcaption>جامعة الجوف</figcaption></figure><figure class="plogo"><img src="images/partners/jubail-university-college.png" alt="كلية الجبيل الجامعية" loading="lazy"><figcaption>كلية الجبيل الجامعية</figcaption></figure><figure class="plogo"><img src="images/partners/sae.png" alt="جمعية المهندسين الزراعيين" loading="lazy"><figcaption>جمعية المهندسين الزراعيين</figcaption></figure><figure class="plogo"><img src="images/partners/ronesca.png" alt="رونيسكا" loading="lazy"><figcaption>رونيسكا</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="block alt" id="contact">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker">تواصل معنا</span>
+      <h2 class="title">نسعد بخدمتك</h2>
+      <p>4180 طريق الأمير محمد بن سلمان، حي الربيع، الدور الأول، مكتب 4، الرياض 13316</p>
+      <p><a href="tel:+966112366888" dir="ltr">+966 11 236 6888</a> · <a href="tel:+966112364888" dir="ltr">+966 11 236 4888</a></p>
+      <p><a href="mailto:info@awan.com.sa">info@awan.com.sa</a></p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/company/awan-training" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+        <a href="https://www.instagram.com/awan_tc" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://x.com/awan_tc" target="_blank" rel="noopener" aria-label="إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      </div>
+    </div>
+    <div class="img reveal d1"><img src="images/band.jpg" alt="قاعة تدريب"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>جاهز لتطوير فريقك؟</h2>
+        <p>تصفّح الدورات واختر ما يناسب احتياجك، أو تواصل معنا مباشرة.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="programs.html" class="btn btn-primary">تصفّح الدورات</a>
+        <a href="index.html#contact" class="btn" style="background:#fff;color:var(--ink)">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="images/logo-white.png" alt="أوان">
+    <p>شركة أوان للتدريب والاستشارات المحدودة · طريق الأمير محمد بن سلمان، حي الربيع، الرياض</p>
+    <p><a href="tel:+966112366888" dir="ltr">+966 11 236 6888</a> · <a href="tel:+966112364888" dir="ltr">+966 11 236 4888</a> · <a href="mailto:info@awan.com.sa">info@awan.com.sa</a></p>
+    <p style="opacity:.7;margin-top:14px">السجل التجاري: 7005381517 · © 2026</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966566306888" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4z"/></svg></a>
+
+<script>
+if(!('IntersectionObserver' in window)){window.IntersectionObserver=class{constructor(cb){this.cb=cb}observe(el){this.cb([{isIntersecting:true,target:el}])}unobserve(){}disconnect(){}}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');}),1500);
+
+const bg=document.getElementById('bgimg');
+window.addEventListener('scroll',()=>{bg.style.setProperty('--py',(window.scrollY*0.3)+'px');},{passive:true});
+</script>
+<!--awan:boot--><script src="js/awan-config.js" defer></script><script src="js/awan-core.js" defer></script><script src="js/awan-boot.js" defer></script><!--/awan:boot-->
+</body>
+</html>

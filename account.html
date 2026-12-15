@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسابي | منصة أوان للتعلم</title>
+<meta name="claude:search" content="Arabic RTL learner and trainer portal for the Awan Training platform. Trainees see their courses with progress, upcoming live sessions with a join button, certificates and profile; trainers see their sessions, trainees, attendance and a course content editor for videos, files and quizzes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/awan-app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"><div class="empty">جار التحميل…</div></main>
+</div>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script src="js/awan-content.js"></script>
+<script>
+{
+  const A = window.Awan, K = A.content, esc = A.esc, $ = (s) => document.querySelector(s);
+  let me, C = [], view;
+  const course = (code) => C.find((c) => c.code === code) || { code, title: code, topics: [] };
+  const joinable = (s) => s.status === 'live' || (new Date(s.starts_at) - Date.now() < 15 * 60000 && new Date(s.ends_at) > Date.now() && s.status !== 'cancelled' && s.status !== 'done');
+  const sessRow = (s, extra) => '<div class="card row" style="gap:16px"><div class="av lg" style="border-radius:18px;background:var(--mintp);color:var(--teal-d)">' + A.icon(s.mode === 'onsite' ? 'cal' : 'live') + '</div><div style="flex:1;min-width:200px"><b class="fh" style="color:var(--ink);font-size:17px">' + esc(course(s.course_code).title) + '</b><div class="small muted">' + esc(A.fmtDay(s.starts_at)) + ' · ' + esc(A.fmtTime(s.starts_at)) + ' إلى ' + esc(A.fmtTime(s.ends_at)) + '</div><div class="row tiny" style="gap:6px;margin-top:4px">' + A.badge(A.sessionStatus, s.status) + '<span class="badge">' + esc(A.modeName[s.mode] || s.mode) + '</span>' + (s.location ? '<span class="muted">' + esc(s.location) + '</span>' : '') + '</div></div>' + (extra || '') + '</div>';
+
+  const NAV = {
+    trainee: [['home', 'لوحتي', 'home'], ['courses', 'دوراتي', 'book'], ['sessions', 'الجلسات المباشرة', 'live'], ['certs', 'شهاداتي', 'cert'], ['browse', 'سجّل في دورة', 'search'], ['profile', 'ملفي الشخصي', 'user']],
+    trainer: [['home', 'لوحتي', 'home'], ['sessions', 'جلساتي', 'live'], ['content', 'محتوى الدورات', 'book'], ['trainees', 'متدربيني', 'users'], ['profile', 'ملفي الشخصي', 'user']],
+    admin: [['home', 'لوحتي', 'home'], ['sessions', 'كل الجلسات', 'live'], ['profile', 'ملفي الشخصي', 'user']]
+  };
+  const side = () => { $('#side').innerHTML = '<div class="grp">' + esc(A.roleName[me.role]) + '</div>' + NAV[me.role].map((n) => '<a href="#' + n[0] + '" class="' + (view === n[0] ? 'on' : '') + '">' + A.icon(n[2]) + n[1] + '</a>').join('') + (me.role === 'admin' ? '<a href="admin.html">' + A.icon('chart') + 'لوحة التحكم</a>' : '');; const _o=document.querySelector('#side .on'); if(_o&&_o.scrollIntoView&&window.matchMedia&&matchMedia('(max-width:900px)').matches){try{_o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}} };
+
+  /* ========== المتدرب ========== */
+  async function traineeData() {
+    const en = await A.db.list('enrollments', { eq: { user_id: me.id }, order: ['created_at', 'desc'] });
+    const sids = en.map((e) => e.session_id).filter(Boolean);
+    const ss = sids.length ? await A.db.list('sessions', { in: { id: sids }, order: ['starts_at', 'asc'] }) : [];
+    const certs = await A.db.list('certificates', { eq: { user_id: me.id }, order: ['issued_at', 'desc'] });
+    return { en, ss, certs };
+  }
+  const V = {};
+  V.home = async (m) => {
+    if (me.role === 'trainer') return T.home(m);
+    if (me.role === 'admin') return Ad.home(m);
+    const { en, ss, certs } = await traineeData();
+    const act = en.filter((e) => e.status === 'active');
+    const up = ss.filter((s) => new Date(s.ends_at) > Date.now() && s.status !== 'cancelled');
+    const next = up[0];
+    m.innerHTML = '<div class="hello"><span class="av lg">' + esc(A.initials(me.full_name)) + '</span><div style="flex:1"><h1></h1><p style="opacity:.9">' + (next ? 'جلستك القادمة: ' + esc(course(next.course_code).title) + ' · ' + esc(A.fmtDay(next.starts_at)) : 'تابع دوراتك من هنا، أو سجّل في دورة جديدة.') + '</p></div>' + (next && joinable(next) ? '<a class="btn b-pri" href="live.html#' + encodeURIComponent(next.id) + '">' + A.icon('live') + 'ادخل الجلسة الآن</a>' : '<a class="btn b-pri" href="#browse">تصفح الدورات</a>') + '</div>' +
+      '<div class="grid g4" style="margin:20px 0">' + [['دوراتي النشطة', act.length, 'book'], ['جلسات قادمة', up.length, 'cal'], ['دورات مكتملة', en.filter((e) => e.status === 'completed').length, 'check'], ['شهاداتي', certs.length, 'cert']].map((k) => '<div class="card kpi"><i>' + A.icon(k[2]) + '</i><small>' + k[0] + '</small><b>' + k[1] + '</b></div>').join('') + '</div>' +
+      '<h2 style="margin-bottom:12px">تابع التعلم</h2>' + (act.length ? '<div class="grid g3">' + act.map(card).join('') + '</div>' : '<div class="card empty"><b>لا توجد دورات نشطة</b>اطلب التسجيل في دورة وسيؤكد فريق أوان تسجيلك.</div>') +
+      (en.some((e) => e.status === 'pending') ? '<h2 style="margin:26px 0 12px">طلبات بانتظار التأكيد</h2><div class="grid g3">' + en.filter((e) => e.status === 'pending').map(card).join('') + '</div>' : '');
+    m.querySelector('.hello h1').textContent = 'أهلا ' + (me.full_name || '').split(' ')[0];
+  };
+  const card = (e) => { const c = course(e.course_code); return '<div class="cc"><div class="im" style="background-image:url(\'' + esc(A.courseImg(c.code)) + '\')">' + A.badge(A.enrollStatus, e.status) + '</div><div class="bd"><h4>' + esc(c.title) + '</h4><div class="prog"><span style="width:' + (e.progress || 0) + '%"></span></div><span class="tiny muted">أنجزت ' + (e.progress || 0) + '% من الدورة' + (e.paid ? '' : ' · لم يكتمل السداد') + '</span><div class="ft">' + (e.status === 'pending' ? '<span class="small muted">سيتواصل معك فريق أوان لتأكيد الموعد والسداد</span>' : '<a class="btn b-pri b-sm" href="learn.html#' + encodeURIComponent(c.code) + '">' + (e.progress ? 'متابعة التعلم' : 'ابدأ الدورة') + '</a>') + '</div></div></div>'; };
+  V.courses = async (m) => {
+    const { en } = await traineeData();
+    m.innerHTML = '<div class="ph-head"><div><h1>دوراتي</h1><p>كل دوراتك وتقدمك فيها.</p></div><a class="btn b-line" href="#browse">' + A.icon('plus') + 'سجّل في دورة</a></div>' + (en.length ? '<div class="grid g3">' + en.map(card).join('') + '</div>' : '<div class="card empty"><b>لم تسجل في أي دورة بعد</b><a class="btn b-pri" style="margin-top:12px" href="#browse">تصفح الدورات</a></div>');
+  };
+  V.sessions = async (m) => {
+    if (me.role === 'trainer' || me.role === 'admin') return T.sessions(m);
+    const { ss } = await traineeData();
+    const up = ss.filter((s) => new Date(s.ends_at) > Date.now() && s.status !== 'cancelled'), past = ss.filter((s) => !up.includes(s));
+    const btn = (s) => s.mode === 'onsite' ? '<span class="badge">حضوري في المقر</span>' : joinable(s) ? '<a class="btn b-pri" href="live.html#' + encodeURIComponent(s.id) + '">' + A.icon('live') + 'ادخل الجلسة</a>' : '<button class="btn b-line" disabled>يفتح قبل البدء بـ 15 دقيقة</button>';
+    m.innerHTML = '<div class="ph-head"><div><h1>الجلسات المباشرة</h1><p>تدخل الجلسة من المتصفح مباشرة، بدون أي برنامج.</p></div></div><div class="grid" style="gap:12px">' + (up.length ? up.map((s) => sessRow(s, btn(s))).join('') : '<div class="card empty"><b>لا توجد جلسات قادمة</b>تظهر هنا مواعيد دوراتك بعد تأكيد التسجيل.</div>') + '</div>' + (past.length ? '<h2 style="margin:26px 0 12px">جلسات سابقة</h2><div class="grid" style="gap:12px">' + past.map((s) => sessRow(s)).join('') + '</div>' : '');
+  };
+  V.certs = async (m) => {
+    const { certs } = await traineeData();
+    m.innerHTML = '<div class="ph-head"><div><h1>شهاداتي</h1><p>كل شهادة لها رمز تحقق يستطيع أي شخص التأكد منه.</p></div></div>' + (certs.length ? '<div class="grid g3">' + certs.map((c) => '<div class="card"><div class="av lg" style="border-radius:18px;background:var(--mintp);color:var(--teal-d);margin-bottom:12px">' + A.icon('cert') + '</div><h3>' + esc(c.course_title) + '</h3><p class="small muted">صدرت في ' + esc(A.fmtDate(c.issued_at)) + '</p><p class="small">رمز التحقق: <b class="ltr">' + esc(c.code) + '</b></p><a class="btn b-pri b-sm" style="margin-top:10px" href="certificate.html#' + encodeURIComponent(c.code) + '">عرض الشهادة</a></div>').join('') + '</div>' : '<div class="card empty"><b>لا توجد شهادات بعد</b>تصدر الشهادة بعد إتمام الدورة.</div>');
+  };
+  V.browse = async (m) => {
+    const { en } = await traineeData();
+    const mine = new Set(en.map((e) => e.course_code));
+    const pub = C.filter((c) => c.status !== 'hidden');
+    m.innerHTML = '<div class="ph-head"><div><h1>سجّل في دورة</h1><p>' + pub.length + ' دورة في ' + A.cats.length + ' تصنيفا.</p></div></div><div class="row" style="margin-bottom:16px"><input class="in" id="q" placeholder="ابحث باسم الدورة أو رمزها" style="max-width:420px"><select class="in" id="cat" style="max-width:260px"><option value="">كل التصنيفات</option>' + A.cats.map((c) => '<option value="' + esc(c.c) + '">' + esc(c.n) + '</option>').join('') + '</select></div><div class="grid g3" id="list"></div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn b-line" id="more">عرض المزيد</button></div>';
+    let n = 24;
+    const draw = () => {
+      const q = $('#q').value.trim(), ct = $('#cat').value;
+      const list = pub.filter((c) => (!ct || c.cat === ct) && (!q || c.title.includes(q) || c.code.toLowerCase().includes(q.toLowerCase())));
+      $('#list').innerHTML = list.slice(0, n).map((c) => '<div class="cc"><div class="im" style="background-image:url(\'' + esc(A.courseImg(c.code)) + '\')"><span class="badge">' + esc(A.catOf(c.code).n) + '</span></div><div class="bd"><h4>' + esc(c.title) + '</h4><p class="small muted">' + esc(c.summary || '') + '</p><div class="ft"><b class="fh" style="color:var(--ink)">' + A.money(c.price) + '</b><span class="sp"></span>' + (mine.has(c.code) ? '<span class="badge bg-g">مسجل</span>' : '<button class="btn b-pri b-sm" data-req="' + esc(c.code) + '">اطلب التسجيل</button>') + '</div></div></div>').join('') || '<div class="card empty" style="grid-column:1/-1"><b>لا توجد نتائج</b></div>';
+      $('#more').classList.toggle('hide', list.length <= n);
+    };
+    $('#q').oninput = () => { n = 24; draw(); }; $('#cat').onchange = () => { n = 24; draw(); }; $('#more').onclick = () => { n += 24; draw(); };
+    $('#list').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-req]'); if (!b) return; const c = course(b.dataset.req);
+      const ups = await A.db.list('sessions', { eq: { course_code: c.code }, gte: { starts_at: new Date().toISOString() }, order: ['starts_at', 'asc'] }).catch(() => []);
+      A.modal({ title: 'طلب التسجيل في: ' + c.title, body: '<div class="grid" style="gap:14px"><div class="f"><label>الموعد</label><select name="session_id"><option value="">أقرب موعد متاح</option>' + ups.filter((s) => s.status === 'scheduled').map((s) => '<option value="' + esc(s.id) + '">' + esc(A.fmtDay(s.starts_at) + ' · ' + (A.modeName[s.mode] || '')) + '</option>').join('') + '</select></div><div class="f"><label>نوع التسجيل</label><select name="reg_type"><option>فرد</option><option>مجموعة (2 – 5 متدربين)</option><option>مؤسسة (6 متدربين أو أكثر)</option></select></div><div class="f"><label>ملاحظات</label><textarea name="notes"></textarea></div><p class="small muted">السعر ' + A.money(c.price) + '. يتواصل معك فريق أوان لتأكيد الموعد ووسيلة الدفع.</p></div>', actions: [{ label: 'إلغاء' }, { label: 'إرسال الطلب', cls: 'b-pri', onClick: async (md) => {
+        const o = A.form(md.querySelector('.bd'));
+        await A.db.insert('enrollments', { user_id: me.id, course_code: c.code, session_id: o.session_id || null, status: 'pending', paid: false, amount: c.price, progress: 0 });
+        await A.lead({ name: me.full_name, phone: me.phone || '', email: me.email, company: me.org || '', reg_type: o.reg_type, course_code: c.code, course_title: c.title, notes: o.notes, source: 'حساب المتدرب', user_id: me.id }).catch(() => {});
+        A.toast('تم إرسال طلبك، وسيتواصل معك فريق أوان'); mine.add(c.code); draw();
+      } }] });
+    });
+    draw();
+  };
+  V.profile = async (m) => {
+    m.innerHTML = '<div class="ph-head"><div><h1>ملفي الشخصي</h1></div></div><div class="grid g2"><form class="card" id="pf"><h3>بياناتي</h3><div class="fields"><div class="f full"><label>الاسم الكامل</label><input name="full_name" value="' + esc(me.full_name || '') + '"></div><div class="f"><label>البريد الإلكتروني</label><input value="' + esc(me.email || '') + '" dir="ltr" disabled></div><div class="f"><label>رقم الجوال</label><input name="phone" dir="ltr" value="' + esc(me.phone || '') + '"></div><div class="f full"><label>الجهة أو الشركة</label><input name="org" value="' + esc(me.org || '') + '"></div>' + (me.role === 'trainer' ? '<div class="f full"><label>التخصص</label><input name="specialty" value="' + esc(me.specialty || '') + '"></div><div class="f full"><label>نبذة تظهر للمتدربين</label><textarea name="bio">' + esc(me.bio || '') + '</textarea></div>' : '') + '</div><button class="btn b-pri" style="margin-top:16px">حفظ</button></form><form class="card" id="pw"><h3>تغيير كلمة المرور</h3><div class="f"><label>كلمة المرور الجديدة</label><input type="password" name="p" dir="ltr" autocomplete="new-password" minlength="8"></div><button class="btn b-ink" style="margin-top:16px">تحديث كلمة المرور</button><p class="small muted" style="margin-top:14px">نوع الحساب: ' + esc(A.roleName[me.role]) + '</p></form></div>';
+    $('#pf').onsubmit = async (e) => { e.preventDefault(); try { me = await A.auth.updateProfile(A.form(e.target)); A.toast('تم حفظ بياناتك'); } catch (er) { A.fail(er); } };
+    $('#pw').onsubmit = async (e) => { e.preventDefault(); try { await A.auth.setPassword(e.target.p.value); e.target.reset(); A.toast('تم تحديث كلمة المرور'); } catch (er) { A.fail(er); } };
+  };
+
+  /* ========== المدرب ========== */
+  const T = {};
+  async function trainerData() {
+    const ss = await A.db.list('sessions', me.role === 'admin' ? { order: ['starts_at', 'desc'] } : { eq: { trainer_id: me.id }, order: ['starts_at', 'desc'] });
+    const ids = ss.map((s) => s.id);
+    const en = ids.length ? await A.db.list('enrollments', { in: { session_id: ids } }) : [];
+    const uids = Array.from(new Set(en.map((e) => e.user_id)));
+    const users = uids.length ? await A.db.list('profiles', { in: { id: uids } }) : [];
+    return { ss, en, users };
+  }
+  T.home = async (m) => {
+    const { ss, en, users } = await trainerData();
+    const up = ss.filter((s) => new Date(s.ends_at) > Date.now() && s.status !== 'cancelled').sort((a, b) => a.starts_at < b.starts_at ? -1 : 1);
+    const codes = new Set(ss.map((s) => s.course_code));
+    m.innerHTML = '<div class="hello"><span class="av lg">' + esc(A.initials(me.full_name)) + '</span><div style="flex:1"><h1></h1><p style="opacity:.9">' + (up[0] ? 'جلستك القادمة: ' + esc(course(up[0].course_code).title) + ' · ' + esc(A.fmtDay(up[0].starts_at)) : 'لا توجد جلسات قادمة مسندة إليك.') + '</p></div>' + (up[0] && up[0].mode !== 'onsite' ? '<a class="btn b-pri" href="live.html#' + encodeURIComponent(up[0].id) + '">' + A.icon('live') + 'افتح الفصل المباشر</a>' : '') + '</div>' +
+      '<div class="grid g4" style="margin:20px 0">' + [['جلسات قادمة', up.length, 'cal'], ['دوراتي', codes.size, 'book'], ['المتدربون', users.length, 'users'], ['أتموا الدورة', en.filter((e) => e.status === 'completed').length, 'cert']].map((k) => '<div class="card kpi"><i>' + A.icon(k[2]) + '</i><small>' + k[0] + '</small><b>' + k[1] + '</b></div>').join('') + '</div>' +
+      '<h2 style="margin-bottom:12px">الجلسات القادمة</h2><div class="grid" style="gap:12px">' + (up.slice(0, 4).map((s) => sessRow(s, sessBtns(s, en))).join('') || '<div class="card empty"><b>لا توجد جلسات</b>تسند الإدارة الجلسات من لوحة التحكم.</div>') + '</div>';
+    m.querySelector('.hello h1').textContent = 'أهلا ' + (me.full_name || '').replace(/^(أ\.|د\.|م\.)\s*/, '').split(' ')[0];
+    bindSess(m);
+  };
+  const sessBtns = (s, en) => '<div class="row">' + '<span class="small muted">' + en.filter((e) => e.session_id === s.id).length + ' متدرب</span><button class="btn b-line b-sm" data-roster="' + esc(s.id) + '">المتدربون والحضور</button>' + (s.mode !== 'onsite' && s.status !== 'done' && s.status !== 'cancelled' ? '<a class="btn b-pri b-sm" href="live.html#' + encodeURIComponent(s.id) + '">' + A.icon('live') + (s.status === 'live' ? 'ادخل الفصل' : 'ابدأ الجلسة') + '</a>' : '') + '</div>';
+  const bindSess = (m) => m.querySelectorAll('[data-roster]').forEach((b) => b.onclick = () => roster(b.dataset.roster));
+  T.sessions = async (m) => {
+    const { ss, en } = await trainerData();
+    const up = ss.filter((s) => new Date(s.ends_at) > Date.now() && s.status !== 'cancelled').reverse(), past = ss.filter((s) => !up.includes(s));
+    m.innerHTML = '<div class="ph-head"><div><h1>' + (me.role === 'admin' ? 'كل الجلسات' : 'جلساتي') + '</h1><p>ابدأ الفصل المباشر من المتصفح، وتابع الحضور وأصدر الشهادات.</p></div></div><div class="grid" style="gap:12px">' + (up.map((s) => sessRow(s, sessBtns(s, en))).join('') || '<div class="card empty"><b>لا توجد جلسات قادمة</b></div>') + '</div>' + (past.length ? '<h2 style="margin:26px 0 12px">جلسات سابقة</h2><div class="grid" style="gap:12px">' + past.map((s) => sessRow(s, sessBtns(s, en))).join('') + '</div>' : '');
+    bindSess(m);
+  };
+  async function roster(sid) {
+    const s = await A.db.get('sessions', sid); const c = course(s.course_code);
+    const en = await A.db.list('enrollments', { eq: { session_id: sid } });
+    const users = en.length ? await A.db.list('profiles', { in: { id: en.map((e) => e.user_id) } }) : [];
+    const att = await A.db.list('attendance', { eq: { session_id: sid } });
+    const u = (id) => users.find((x) => x.id === id) || { full_name: 'متدرب', id };
+    const md = A.modal({ title: c.title + ' · ' + A.fmtDay(s.starts_at), wide: true, body: en.length ? '<div class="tw"><table class="t stack"><thead><tr><th>المتدرب</th><th>الجوال</th><th>الحالة</th><th>التقدم</th><th>الحضور</th><th></th></tr></thead><tbody>' + en.map((e) => { const p = u(e.user_id); const mins = att.filter((a) => a.user_id === e.user_id).reduce((t, a) => t + (a.minutes || 0), 0); return '<tr><td data-l="المتدرب"><b>' + esc(p.full_name) + '</b></td><td data-l="الجوال" class="ltr">' + esc(p.phone || '—') + '</td><td data-l="الحالة">' + A.badge(A.enrollStatus, e.status) + '</td><td data-l="التقدم">' + (e.progress || 0) + '%</td><td data-l="الحضور">' + (mins ? mins + ' دقيقة' : '—') + '</td><td><div class="act">' + (e.status !== 'completed' ? '<button class="btn b-pri b-sm" data-cert="' + esc(e.id) + '">إتمام وإصدار شهادة</button>' : '<span class="badge bg-g">صدرت الشهادة</span>') + '</div></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty"><b>لا يوجد متدربون في هذه الجلسة بعد</b></div>', actions: [{ label: 'إغلاق' }] });
+    md.el.addEventListener('click', async (ev) => {
+      const b = ev.target.closest('[data-cert]'); if (!b) return; const e = en.find((x) => x.id === b.dataset.cert);
+      if (!(await A.ask('تأكيد إتمام ' + u(e.user_id).full_name + ' للدورة وإصدار شهادته؟', 'إصدار الشهادة'))) return;
+      try { const cert = await K.issueCert(e, u(e.user_id), c); b.outerHTML = '<span class="badge bg-g">صدرت: ' + esc(cert.code) + '</span>'; A.toast('صدرت الشهادة'); } catch (er) { A.fail(er); }
+    });
+  }
+  T.content = async (m) => {
+    const { ss } = await trainerData();
+    const codes = Array.from(new Set(ss.map((s) => s.course_code)));
+    const pick = A.hashArg().split(':')[1] || codes[0];
+    m.innerHTML = '<div class="ph-head"><div><h1>محتوى الدورات</h1><p>أضف الفيديوهات والشروحات والملفات والاختبارات لكل دورة تدرّبها.</p></div></div>' + (codes.length ? '<div class="tabs">' + codes.map((c) => '<button data-c="' + esc(c) + '" class="' + (c === pick ? 'on' : '') + '">' + esc(course(c).title) + '</button>').join('') + '</div><div id="ed"></div>' : '<div class="card empty"><b>لا توجد دورات مسندة إليك</b>تظهر هنا الدورات التي لك جلسات فيها.</div>');
+    m.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { location.hash = 'content:' + b.dataset.c; });
+    if (pick) K.editor($('#ed'), pick);
+  };
+  T.trainees = async (m) => {
+    const { ss, en, users } = await trainerData();
+    m.innerHTML = '<div class="ph-head"><div><h1>متدربيني</h1><p>' + users.length + ' متدرب في جلساتك.</p></div></div>' + (en.length ? '<div class="tw"><table class="t stack"><thead><tr><th>المتدرب</th><th>الدورة</th><th>الموعد</th><th>الحالة</th><th>التقدم</th><th>تواصل</th></tr></thead><tbody>' + en.map((e) => { const p = users.find((x) => x.id === e.user_id) || {}; const s = ss.find((x) => x.id === e.session_id) || {}; return '<tr><td data-l="المتدرب"><b>' + esc(p.full_name || '—') + '</b></td><td data-l="الدورة">' + esc(course(e.course_code).title) + '</td><td data-l="الموعد">' + esc(A.fmtShort(s.starts_at)) + '</td><td data-l="الحالة">' + A.badge(A.enrollStatus, e.status) + '</td><td data-l="التقدم"><div class="prog" style="width:90px"><span style="width:' + (e.progress || 0) + '%"></span></div></td><td data-l="تواصل">' + (p.phone ? '<a class="btn b-soft b-sm" target="_blank" rel="noopener" href="' + esc(A.wa(p.phone)) + '">واتساب</a>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="card empty"><b>لا يوجد متدربون بعد</b></div>');
+  };
+
+  /* ========== المدير في صفحة الحساب ========== */
+  const Ad = {};
+  Ad.home = async (m) => {
+    m.innerHTML = '<div class="hello"><span class="av lg">' + esc(A.initials(me.full_name)) + '</span><div style="flex:1"><h1></h1><p style="opacity:.9">إدارة الدورات والمدربين والعملاء والإحصاءات من لوحة التحكم.</p></div><a class="btn b-pri" href="admin.html">' + A.icon('chart') + 'افتح لوحة التحكم</a></div>';
+    m.querySelector('.hello h1').textContent = 'أهلا ' + (me.full_name || '');
+  };
+
+  const route = async () => {
+    const h = (location.hash || '#home').slice(1).split(':')[0];
+    const allowed = NAV[me.role].map((n) => n[0]);
+    view = allowed.includes(h) ? h : 'home'; side();
+    const m = $('#main'); m.innerHTML = '<div class="empty">جار التحميل…</div>';
+    try {
+      if (view === 'content') await T.content(m);
+      else if (view === 'trainees') await T.trainees(m);
+      else await V[view](m);
+    } catch (e) { m.innerHTML = '<div class="card empty"><b>تعذر تحميل الصفحة</b></div>'; A.fail(e); }
+    scrollTo(0, 0);
+  };
+  (async () => {
+    me = await A.require();
+    await A.shell('account.html');
+    C = await A.courses();
+    addEventListener('hashchange', route); route();
+  })();
+}
+</script>
+</body>
+</html>

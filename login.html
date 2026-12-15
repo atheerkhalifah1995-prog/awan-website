@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول | أوان للتدريب والاستشارات</title>
+<meta name="claude:search" content="Arabic RTL sign-in and sign-up page for the Awan Training learning platform, in purple, green and mint. A split screen with a training video and platform benefits on one side and a form with sign in, create account and password reset on the other.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/awan-app.css">
+</head>
+<body>
+<div class="demo-bar hide" id="demoBar">وضع المعاينة: الحسابات هنا تجريبية ومحفوظة في هذا المتصفح فقط.</div>
+<main class="auth">
+  <section class="art">
+    <video src="images/saudi-training.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <a href="index.html"><img src="images/logo-white.png" alt="أوان" style="height:46px"></a>
+    <div>
+      <h2>منصة أوان للتعلم</h2>
+      <p style="opacity:.9;font-size:18px;margin-bottom:22px">حسابك الواحد لدوراتك الحضورية والمباشرة والمسجلة.</p>
+      <ul>
+        <li><span>1</span>احضر الجلسات المباشرة من المتصفح بدون أي برنامج</li>
+        <li><span>2</span>تابع الدروس المسجلة وتقدمك في كل دورة</li>
+        <li><span>3</span>اختبارات قصيرة وشهادات إتمام قابلة للتحقق</li>
+      </ul>
+    </div>
+    <small style="opacity:.75">شركة أوان للتدريب والاستشارات · الرياض</small>
+  </section>
+  <section class="frm">
+    <div class="box">
+      <h1 id="ttl">مرحبا بك</h1>
+      <p class="muted" id="sub">سجّل الدخول لمتابعة دوراتك.</p>
+      <div class="seg" role="tablist" id="seg"><button type="button" class="on" data-v="in">تسجيل الدخول</button><button type="button" data-v="up">حساب جديد</button></div>
+      <div id="msg"></div>
+
+      <form id="fIn" novalidate>
+        <div class="grid" style="gap:14px">
+          <div class="f"><label for="e1">البريد الإلكتروني</label><input id="e1" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+          <div class="f"><label for="p1">كلمة المرور</label><input id="p1" name="password" type="password" autocomplete="current-password" dir="ltr" required></div>
+          <div class="row"><span class="sp"></span><button type="button" class="btn b-soft b-sm" id="forgot">نسيت كلمة المرور؟</button></div>
+          <button class="btn b-pri" type="submit">دخول</button>
+        </div>
+      </form>
+
+      <form id="fUp" class="hide" novalidate>
+        <div class="grid" style="gap:14px">
+          <div class="f"><label for="n2">الاسم الكامل</label><input id="n2" name="full_name" autocomplete="name" required></div>
+          <div class="fields">
+            <div class="f"><label for="e2">البريد الإلكتروني</label><input id="e2" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+            <div class="f"><label for="ph2">رقم الجوال</label><input id="ph2" name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"></div>
+          </div>
+          <div class="f"><label for="o2">الجهة أو الشركة (اختياري)</label><input id="o2" name="org"></div>
+          <div class="f"><label for="p2">كلمة المرور</label><input id="p2" name="password" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><span class="hint">8 أحرف على الأقل</span></div>
+          <button class="btn b-pri" type="submit">إنشاء الحساب</button>
+          <p class="tiny muted">حسابات المدربين ينشئها فريق أوان من لوحة التحكم.</p>
+        </div>
+      </form>
+
+      <form id="fReset" class="hide" novalidate>
+        <div class="grid" style="gap:14px">
+          <div class="f"><label for="p3">كلمة المرور الجديدة</label><input id="p3" name="password" type="password" autocomplete="new-password" dir="ltr" minlength="8" required></div>
+          <button class="btn b-pri" type="submit">حفظ كلمة المرور</button>
+        </div>
+      </form>
+
+      <div id="quick" class="hide" style="margin-top:26px">
+        <p class="small muted">جرّب المنصة بحساب تجريبي (كلمة المرور Awan@2026):</p>
+        <div class="quick"><button type="button" data-q="admin@awan.demo">دخول كمدير</button><button type="button" data-q="trainer@awan.demo">دخول كمدرب</button><button type="button" data-q="trainee@awan.demo">دخول كمتدرب</button></div>
+      </div>
+      <p class="small" style="margin-top:26px"><a href="index.html">العودة إلى موقع أوان</a></p>
+    </div>
+  </section>
+</main>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script>
+{
+  const A = window.Awan, $ = (s) => document.querySelector(s);
+  const msg = (t, ok) => { $('#msg').innerHTML = t ? '<div class="' + (ok ? 'ok-box' : 'err-box') + '"></div>' : ''; if (t) $('#msg').firstChild.textContent = t; };
+  const next = () => { const n = A.qs('next'); return n && /^[a-z0-9\-]+\.html/i.test(n) ? n : null; };
+  const go = (me) => { location.href = next() || (me && me.role === 'admin' ? 'admin.html' : 'account.html'); };
+  if (!A.live) { $('#demoBar').classList.remove('hide'); $('#quick').classList.remove('hide'); }
+  const view = (v) => {
+    $('#fIn').classList.toggle('hide', v !== 'in'); $('#fUp').classList.toggle('hide', v !== 'up'); $('#fReset').classList.toggle('hide', v !== 'reset');
+    $('#seg').classList.toggle('hide', v === 'reset');
+    document.querySelectorAll('#seg button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    $('#ttl').textContent = v === 'up' ? 'أنشئ حسابك' : v === 'reset' ? 'كلمة مرور جديدة' : 'مرحبا بك';
+    $('#sub').textContent = v === 'up' ? 'حساب متدرب لمتابعة دوراتك وشهاداتك.' : v === 'reset' ? 'اكتب كلمة المرور الجديدة لحسابك.' : 'سجّل الدخول لمتابعة دوراتك.';
+    msg('');
+  };
+  $('#seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) view(b.dataset.v); });
+  $('#fIn').addEventListener('submit', async (e) => {
+    e.preventDefault(); const b = e.submitter || e.target.querySelector('button[type=submit]'); b.disabled = true; msg('');
+    try { const o = A.form(e.target); if (!o.email || !o.password) throw new Error('اكتب البريد وكلمة المرور'); go(await A.auth.signIn(o.email, o.password)); }
+    catch (er) { msg(er.message); } finally { b.disabled = false; }
+  });
+  $('#fUp').addEventListener('submit', async (e) => {
+    e.preventDefault(); const b = e.target.querySelector('button[type=submit]'); b.disabled = true; msg('');
+    try {
+      const o = A.form(e.target); if (!o.full_name || !o.email) throw new Error('اكتب الاسم والبريد');
+      const r = await A.auth.signUp(o);
+      if (r.confirm) { msg('أرسلنا رسالة تفعيل إلى بريدك. افتحها ثم سجّل الدخول.', true); view('in'); msg('أرسلنا رسالة تفعيل إلى بريدك. افتحها ثم سجّل الدخول.', true); }
+      else go(r.user);
+    } catch (er) { msg(er.message); } finally { b.disabled = false; }
+  });
+  $('#forgot').addEventListener('click', async () => {
+    const em = $('#e1').value.trim();
+    if (!em) { msg('اكتب بريدك في الحقل أولا ثم اضغط نسيت كلمة المرور'); $('#e1').focus(); return; }
+    if (!A.live) { msg('في المعاينة لا ترسل رسائل. كلمة مرور الحسابات التجريبية Awan@2026', true); return; }
+    try { await A.auth.reset(em); msg('إذا كان البريد مسجلا ستصلك رسالة لتعيين كلمة مرور جديدة.', true); } catch (er) { msg(er.message); }
+  });
+  $('#fReset').addEventListener('submit', async (e) => {
+    e.preventDefault(); try { await A.auth.setPassword($('#p3').value); msg('تم حفظ كلمة المرور الجديدة.', true); setTimeout(() => go(null), 900); } catch (er) { msg(er.message); }
+  });
+  document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', async () => {
+    try { go(await A.auth.signIn(b.dataset.q, 'Awan@2026')); } catch (er) { msg(er.message); }
+  }));
+  (async () => {
+    await A.ready;
+    if (A.live && A.sb) {
+      A.sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') view('reset'); });
+      if (/type=recovery|#reset/.test(location.hash)) view('reset');
+    }
+    if (A.qs('signup') === '1') view('up');
+    const me = await A.auth.me(); if (me && !/reset|recovery/.test(location.hash)) { $('#sub').textContent = 'أنت مسجل الدخول باسم ' + (me.full_name || me.email) + '.'; const a = document.createElement('a'); a.className = 'btn b-ink'; a.style.marginBottom = '16px'; a.href = me.role === 'admin' ? 'admin.html' : 'account.html'; a.textContent = 'متابعة إلى حسابي'; $('#sub').after(a); }
+  })();
+}
+</script>
+</body>
+</html>

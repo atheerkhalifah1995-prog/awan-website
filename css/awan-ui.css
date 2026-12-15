@@ -1,0 +1,107 @@
+/* Awan UI layer: shared type, header, motifs */
+:root{--fh:'Readex Pro','IBM Plex Sans Arabic',Tahoma,sans-serif;--fb:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--pd:#2E2A66;--mintb:#64B19D;--mintp:#E9F5F1}
+body{font-family:var(--fb)}
+h1,h2,h3,h4,h5,.title,.t,.btn,.tab,.price,.kicker,.tag,.num,.stat b,.count b,.fact b{font-family:var(--fh)}
+h1,h2{letter-spacing:-.01em}
+/* floating pill header */
+header{top:14px!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+header .nav{background:rgba(72,67,147,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 10px;padding-inline-start:22px;box-shadow:0 20px 40px -22px rgba(46,42,102,.75)}
+header .brand img{height:40px!important}
+.menu a{font-family:var(--fh);font-size:15px!important}
+.menu.open{border-radius:26px;margin-top:10px}
+/* speech-bubble label, taken from the logo */
+.kicker{display:inline-flex!important;align-items:center;gap:8px;background:#fff;color:var(--teal-d);border:1px solid var(--line);padding:6px 16px!important;border-radius:18px;border-end-start-radius:4px;font-size:14px!important;font-weight:600!important;box-shadow:0 8px 18px -14px rgba(72,67,147,.5)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mintb);flex:none}
+.btn{font-weight:600}
+.btn-primary{box-shadow:0 14px 28px -14px rgba(40,133,122,.85)!important}
+/* one photo treatment for the whole site */
+.ph{position:relative;overflow:hidden;border-radius:30px}
+.ph::after,.course .img::after,.split .img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(100,177,157,.16),rgba(72,67,147,.38));mix-blend-mode:multiply}
+.split .img{position:relative}
+footer{border-radius:44px 44px 0 0}
+/* ===== mobile layer: one set of sizes and spacing for every public page ===== */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.awan-m{display:none}
+html body header .nav{position:relative}
+@media(max-width:960px){
+  html body header .menu{display:none}
+  html body header .menu.open{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 10px);inset-inline:0;margin:0;background:var(--pd);border-radius:24px;padding:12px 16px;gap:2px;box-shadow:0 24px 40px -20px rgba(46,42,102,.8);z-index:60}
+  html body header .menu.open li{list-style:none}
+  html body header .menu.open a{display:block;padding:11px 8px;font-size:16px!important;border-bottom:1px solid rgba(255,255,255,.1)}
+  html body header .menu.open li:last-child a{border-bottom:0}
+  html body header .menu.open a::after{display:none}
+  html body header .menu.open .awan-m{display:block}
+  html body header .nav>.btn{margin-inline-start:auto}
+  html body .burger{display:grid!important;place-items:center;background:none;border:0;color:#fff;width:42px;height:42px;font-size:24px;line-height:1;cursor:pointer;flex:none}
+}
+@media(max-width:640px){
+  html body .wrap{width:calc(100% - 40px)}
+  /* header pill: logo, one register button, menu icon */
+  html body header{top:10px!important}
+  html body header .nav{gap:8px!important;padding:6px 6px!important;padding-inline-start:16px!important;flex-wrap:nowrap}
+  html body header .brand img{height:32px!important}
+  html body header .nav [data-awan-login]{display:none!important}
+  html body header .nav .btn{padding:9px 16px!important;font-size:14px!important;white-space:nowrap;min-height:0;box-shadow:none!important}
+  html body header .nav>div{gap:4px!important;flex:none}
+  /* page tops */
+  html body .hhero{padding:112px 0 56px}
+  html body .page-hero,html body section.hero{padding-top:112px!important;padding-bottom:56px!important}
+  html body .page-hero::before,html body section.hero::before{height:8px}
+  html body .hhero h1,html body .page-hero h1,html body section.hero h1{font-size:30px!important;line-height:1.35!important;margin-top:16px}
+  html body .hhero .lead,html body .page-hero p,html body section.hero p.lead{font-size:16.5px!important;line-height:1.8;margin-bottom:24px}
+  html body .hline{margin:18px 0;width:80px;height:6px}
+  html body .crumb{font-size:13.5px}
+  html body .kicker{font-size:12.5px!important;padding:5px 12px!important;max-width:100%;white-space:normal;line-height:1.5}
+  /* hero buttons: equal and full width */
+  html body .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
+  html body .hero-actions .btn{width:100%;justify-content:center;padding:14px 20px}
+  /* feature chips: two even columns */
+  html body .hchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+  html body .hchips li{justify-content:center;text-align:center;font-size:13.5px;padding:8px 10px}
+  html body .hchips li:last-child:nth-child(odd){grid-column:1/-1}
+  /* nothing wider than the screen */
+  html body .ticker{margin:0;font-size:15px;padding:13px 0;transform:none}
+  html body .ticker .track{gap:30px}
+  html body .ticker .track span::after{margin-inline-start:30px}
+  html body .blob{display:none}
+  html body .hvisual{width:100%;max-width:340px}
+  html body .float.f1{inset-inline-start:-8px}html body .float.f2{inset-inline-end:-8px}
+  /* sections and titles */
+  html body section.block,html body .cats,html body .featured{padding:60px 0}
+  html body .catalog{padding:36px 0 60px}
+  html body .title,html body h2.title,html body h2.t,html body .band h2,html body .cta h2,html body .course h2,html body .cats h2,html body .catalog h2.sec{font-size:25px!important;line-height:1.4!important}
+  html body .lead,html body .split p{font-size:16px}
+  html body .card h3{font-size:20px}
+  html body .card.big h3{font-size:24px}
+  html body .card{padding:22px 20px}
+  /* cards, forms, price box */
+  html body .price-card,html body form.card,html body form.card-form{padding:24px 20px!important;border-radius:24px!important}
+  html body .price-card .price{font-size:40px}
+  html body form.card h3,html body form.card-form h3{font-size:20px}
+  html body .fields{grid-template-columns:1fr}
+  html body .learn div{padding:20px;font-size:16px}
+  html body section.hero img.main{border-width:8px;border-radius:28px;transform:none}
+  html body .facts{gap:10px}
+  html body .fact{padding:12px 14px}
+  html body .fact b{font-size:17px!important}
+  html body .more-cat{flex-direction:column;align-items:stretch}
+  html body .more-cat .btn{justify-content:center;text-align:center}
+  html body .cta{border-radius:28px;padding:36px 22px!important;text-align:center;justify-content:center}
+  html body .cta .btn{width:100%;justify-content:center}
+  html body .band{padding:36px 22px;border-radius:28px}
+  /* courses page tools */
+  html body .catbar,html body .toolbar{top:72px!important}
+  html body .tabs{border-radius:22px}
+  html body .sheet .in{padding:20px 18px 22px}
+  html body .sheet h3{font-size:20px}
+  html body .sheet .buy .btn{width:100%;justify-content:center}
+  /* footer */
+  html body footer{border-radius:28px 28px 0 0;padding:48px 0 24px;margin-top:24px}
+  /* WhatsApp: smaller, on the left where the text leaves room */
+  html body .wa{width:52px;height:52px;bottom:16px!important;top:auto!important;right:auto!important;left:16px!important}
+  html body .wa svg{width:26px;height:26px}
+}
+@media(max-width:360px){
+  html body header .nav .btn{padding:8px 12px!important;font-size:13px!important}
+  html body .hhero h1,html body .page-hero h1,html body section.hero h1{font-size:27px!important}
+}
