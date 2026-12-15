@@ -587,3 +587,6 @@ grant execute on function public.can_join_session(uuid) to authenticated;
 grant execute on function public.course_complete(uuid, text) to authenticated;
 grant execute on function public.enrolled(text) to authenticated;
 grant execute on function public.teaches_user(uuid) to authenticated;
+
+-- 15 ديسمبر: الزائر يقرأ الجلسات القادمة، وسياستها تستدعي enrolled
+grant execute on function public.enrolled(text) to anon;
