@@ -8,9 +8,13 @@ window.AWAN_CONFIG = {
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRlbW91a3Nmb3h2YnZ0a25vcmxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQzNzgsImV4cCI6MjExMjkxMDM3OH0.aEtxvKCHGFJG6rIh6990Gyv1cp_--ZiwVMt_uwF7zmU',
   /* اجعلها true لتشغيل وضع المعاينة حتى مع وجود المفاتيح */
   forceDemo: false,
-  /* خوادم الربط للفصول المباشرة. أضف خادم TURN عند الحاجة لشبكات الجوال المقيدة. */
+  /* خوادم الربط للفصول المباشرة.
+     STUN يكفي عندما تسمح الشبكتان بالاتصال المباشر.
+     TURN ينقل الصوت والصورة عندما تمنع الشبكة ذلك (شبكات الجوال وبعض شبكات الشركات).
+     الخادم أدناه مجاني وعام للتجربة فقط، وللإطلاق استبدله بحساب TURN خاص (مثل Metered أو Cloudflare). */
   iceServers: [
-    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }
+    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:openrelay.metered.ca:80'] },
+    { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
   ],
   whatsapp: '966566306888',
   email: 'info@awan.com.sa',

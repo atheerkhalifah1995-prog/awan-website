@@ -76,7 +76,8 @@
       pc.ontrack = (e) => { if (!p.stream.getTracks().includes(e.track)) p.stream.addTrack(e.track); draw(); };
       pc.onicecandidate = (e) => { if (e.candidate) room.emit('sig', { to: rp, from: pid, candidate: e.candidate.toJSON() }); };
       pc.onnegotiationneeded = async () => { try { p.making = true; await pc.setLocalDescription(); room.emit('sig', { to: rp, from: pid, description: pc.localDescription.toJSON() }); } catch (e) { console.warn(e); } finally { p.making = false; } };
-      pc.oniceconnectionstatechange = () => { if (pc.iceConnectionState === 'failed') { try { pc.restartIce(); } catch (e) {} } };
+      p.net = 'new';
+      pc.oniceconnectionstatechange = () => { const st = pc.iceConnectionState; p.net = st; if (st === 'failed') { p.fails = (p.fails || 0) + 1; if (p.fails < 3) { try { pc.restartIce(); } catch (e) {} } } draw(); };
       return p;
     }
     function drop(rp) { const p = S.peers.get(rp); if (p) { try { p.pc.close(); } catch (e) {} S.peers.delete(rp); } }
@@ -157,21 +158,28 @@
     });
 
     /* ---------- رسم المربعات ---------- */
+    function soundBtn() {
+      if (document.getElementById('sndOn')) return;
+      const b = document.createElement('button'); b.id = 'sndOn'; b.className = 'btn b-pri b-sm'; b.type = 'button'; b.textContent = 'اضغط لتشغيل صوت المشاركين';
+      b.style.cssText = 'position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:5';
+      b.onclick = () => { S.soundOff = false; document.querySelectorAll('#vids [data-pid] video').forEach((x) => { if (x.closest('[data-pid]').dataset.pid !== pid) { x.muted = false; x.play().catch(() => {}); } }); b.remove(); };
+      const stg = document.querySelector('#live .stg'); (stg || document.body).appendChild(b);
+    }
     function draw() {
       const v = $('#vids'); const st = S.pres; const ids = Object.keys(st);
       $('#cnt').textContent = ids.length + ' مشارك';
       const tiles = [];
       const mine = { pid, name: me.full_name + ' (أنت)', mic: S.mic, cam: S.cam || S.screen, screen: S.screen, hand: S.hand, host: isHost, stream: null };
-      const ownTrack = S.scrTrack || S.camTrack; if (ownTrack) { mine.stream = new MediaStream([ownTrack]); }
+      const ownTrack = S.scrTrack || S.camTrack; if (ownTrack) { if (!S.ownPrev || S.ownPrev.getVideoTracks()[0] !== ownTrack) S.ownPrev = new MediaStream([ownTrack]); mine.stream = S.ownPrev; }
       tiles.push(mine);
-      ids.filter((k) => k !== pid).forEach((k) => { const p = S.peers.get(k); const s = st[k] || {}; tiles.push({ pid: k, name: s.name || 'مشارك', mic: s.mic, cam: s.cam || s.screen, screen: s.screen, hand: s.hand, host: s.role === 'host', stream: p ? p.stream : null }); });
+      ids.filter((k) => k !== pid).forEach((k) => { const p = S.peers.get(k); const s = st[k] || {}; tiles.push({ pid: k, name: s.name || 'مشارك', mic: s.mic, cam: s.cam || s.screen, screen: s.screen, hand: s.hand, host: s.role === 'host', stream: p ? p.stream : null, net: p ? p.net : 'new' }); });
       tiles.sort((a, b) => (b.screen - a.screen) || (b.host - a.host));
       v.classList.toggle('focus', tiles.some((t) => t.screen) && !S.board);
       const keep = new Set();
       tiles.forEach((t, i) => {
         keep.add(t.pid); let el = v.querySelector('[data-pid="' + CSS.escape(t.pid) + '"]');
-        if (!el) { el = document.createElement('div'); el.className = 'tile'; el.dataset.pid = t.pid; el.innerHTML = '<video autoplay playsinline></video><div class="av lg"></div><span class="nm"></span><span class="hand hide">✋ يد مرفوعة</span>'; v.appendChild(el); }
-        const vid = el.querySelector('video'); vid.muted = t.pid === pid;
+        if (!el) { el = document.createElement('div'); el.className = 'tile'; el.dataset.pid = t.pid; el.innerHTML = '<video autoplay playsinline></video><div class="av lg"></div><span class="nm"></span><span class="hand hide">✋ يد مرفوعة</span><span class="net hide"></span>'; v.appendChild(el); }
+        const vid = el.querySelector('video'); const wantMute = t.pid === pid || !!S.soundOff; if (vid.muted !== wantMute) vid.muted = wantMute;
         if (t.stream && vid.srcObject !== t.stream) vid.srcObject = t.stream;
         if (!t.stream && vid.srcObject) vid.srcObject = null;
         vid.style.display = t.cam && t.stream ? '' : 'none';
@@ -179,7 +187,10 @@
         el.querySelector('.nm').textContent = (t.host ? 'المدرب · ' : '') + t.name + (t.mic ? '' : ' · صامت');
         el.querySelector('.hand').classList.toggle('hide', !t.hand);
         el.classList.toggle('scr', !!t.screen); el.style.order = i;
-        if (t.stream && t.pid !== pid) { /* الصوت البعيد يعمل حتى لو الفيديو مخفي */ vid.play().catch(() => {}); }
+        if (t.pid === pid) { if (t.stream) vid.play().catch(() => {}); }
+        else if (t.stream) { /* الصوت البعيد يعمل حتى لو الفيديو مخفي */ if (S.soundOff) vid.muted = true; if (vid.paused) vid.play().catch(() => { vid.muted = true; S.soundOff = true; vid.play().catch(() => {}); soundBtn(); }); }
+        const nt = el.querySelector('.net'); const ns = t.pid === pid || !rtcOk ? '' : t.net === 'failed' ? 'تعذر الاتصال المباشر بهذا المشارك' : (t.net === 'new' || t.net === 'checking') ? 'جار الاتصال…' : t.net === 'disconnected' ? 'انقطع الاتصال، جار الإعادة…' : '';
+        nt.textContent = ns; nt.classList.toggle('hide', !ns);
       });
       v.querySelectorAll('[data-pid]').forEach((el) => { if (!keep.has(el.dataset.pid)) el.remove(); });
     }
