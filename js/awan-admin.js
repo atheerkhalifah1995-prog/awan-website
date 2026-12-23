@@ -16,7 +16,18 @@
   const head = (t, p, btns) => '<div class="ph-head"><div><h1>' + esc(t) + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div><div class="row">' + (btns || '') + '</div></div>';
   const opt = (map, cur) => Object.keys(map).map((k) => '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(Array.isArray(map[k]) ? map[k][0] : map[k]) + '</option>').join('');
   const courseOpts = (cur) => courses.map((c) => '<option value="' + esc(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + esc(c.code + ' · ' + c.title) + '</option>').join('');
-  const side = () => { $('#side').innerHTML = '<div class="grp">لوحة التحكم</div>' + NAV.map((n) => '<a href="#' + n[0] + '" class="' + (view === n[0] ? 'on' : '') + '">' + A.icon(n[2]) + n[1] + (n[0] === 'leads' && side.nl ? '<span class="cnt">' + side.nl + '</span>' : '') + '</a>').join('') + '<div class="grp">روابط</div><a href="account.html">' + A.icon('user') + 'حسابي</a><a href="index.html">' + A.icon('globe') + 'الموقع</a>';; const _o=document.querySelector('#side .on'); if(_o&&_o.scrollIntoView&&window.matchMedia&&matchMedia('(max-width:900px)').matches){try{_o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}} };
+  const E = () => window.AwanERP;
+  const link = (n) => '<a href="#' + n[0] + '" class="' + (view === n[0] ? 'on' : '') + '">' + A.icon(n[2]) + n[1] + (n[0] === 'leads' && side.nl ? '<span class="cnt">' + side.nl + '</span>' : '') + '</a>';
+  /* القائمة الجانبية: أقسام قابلة للطي، ويظهر لكل دور ما يخصه فقط */
+  const side = () => {
+    const closed = A.ls.get('awan_nav_closed', {});
+    const grp = (title, items) => '<div class="grp" data-g="' + esc(title) + '" style="cursor:pointer;display:flex;justify-content:space-between">' + esc(title) + '<span>' + (closed[title] ? '+' : '−') + '</span></div>' + (closed[title] && !items.some((n) => n[0] === view) ? '' : items.map(link).join(''));
+    const erp = E() ? E().nav().map(([g, items]) => grp(g, items)).join('') : '';
+    $('#side').innerHTML = erp + (me.role === 'admin' ? grp('الموقع والتسويق', NAV.filter((n) => n[0] !== 'home')) : '') + '<div class="grp">روابط</div><a href="account.html">' + A.icon('user') + 'حسابي</a><a href="index.html">' + A.icon('globe') + 'الموقع</a>';
+    $('#side').onclick = (e) => { const g = e.target.closest('[data-g]'); if (!g) return; const c = A.ls.get('awan_nav_closed', {}); c[g.dataset.g] = !c[g.dataset.g]; A.ls.set('awan_nav_closed', c); side(); };
+    const _o = document.querySelector('#side .on'); if (_o && _o.scrollIntoView && window.matchMedia && matchMedia('(max-width:900px)').matches) { try { _o.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+    if (E()) E().badge();
+  };
   async function refreshUsers() { users = await A.db.list('profiles', { order: ['full_name', 'asc'], limit: 5000 }); }
 
   /* ---------- نظرة عامة ---------- */
@@ -249,15 +260,18 @@
 
   async function route() {
     const [h, arg] = A.hashArg().split('/');
-    view = NAV.some((n) => n[0] === h) ? h : 'home'; side();
+    const ev = E() ? E().views : {};
+    const allowed = E() ? [].concat(...E().nav().map((g) => g[1].map((n) => n[0]))) : [];
+    view = (me.role === 'admin' && NAV.some((n) => n[0] === h)) || allowed.includes(h) ? h : (E() ? 'dash' : 'home'); side();
     const m = $('#main'); m.innerHTML = '<div class="empty">جار التحميل…</div>'; m.onclick = null; scrollTo(0, 0);
-    try { await V[view](m, arg); } catch (e) { A.fail(e); m.innerHTML = '<div class="card empty"><b>تعذر تحميل هذا القسم</b>' + esc((e && e.message) || '') + '</div>'; }
+    try { await (V[view] || ev[view])(m, arg); } catch (e) { A.fail(e); m.innerHTML = '<div class="card empty"><b>تعذر تحميل هذا القسم</b>' + esc((e && e.message) || '') + '</div>'; }
   }
   window.AwanAdmin = { start: async () => {
-    me = await A.require(['admin']);
+    me = await A.require(window.AwanERP ? window.AwanERP.PANEL : ['admin']);
     await A.shell('admin.html');
+    if (window.AwanERP) await window.AwanERP.init(me, route);
     [courses] = await Promise.all([A.courses(), refreshUsers()]);
-    side.nl = (await A.db.list('leads', { eq: { status: 'new' } })).length;
+    side.nl = me.role === 'admin' ? (await A.db.list('leads', { eq: { status: 'new' } })).length : 0;
     addEventListener('hashchange', route); route();
   } };
   function V() {}

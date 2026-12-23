@@ -1,0 +1,1 @@
+{ "name": "منصة أوان للتدريب", "short_name": "أوان", "lang": "ar", "dir": "rtl", "start_url": "account.html", "display": "standalone", "background_color": "#0E3B39", "theme_color": "#0E3B39", "icons": [{ "src": "images/logo-white.png", "sizes": "754x527", "type": "image/png" }] }

@@ -383,13 +383,13 @@
     const me = await A.auth.me();
     const links = [['index.html', 'الموقع'], ['programs.html', 'الدورات']];
     if (me) links.push(['account.html', me.role === 'trainer' ? 'مساحة المدرب' : 'حسابي']);
-    if (me && me.role === 'admin') links.push(['admin.html', 'لوحة التحكم']);
+    if (me && me.role !== 'trainee') links.push(['admin.html', 'لوحة التحكم']);
     const h = document.createElement('div');
     h.innerHTML = (LIVE ? '' : '<div class="demo-bar">وضع المعاينة: الحسابات والبيانات هنا تجريبية ومحفوظة في هذا المتصفح فقط. <button type="button" data-reset>إعادة البيانات التجريبية</button></div>') +
       '<header class="top"><div class="in2"><button class="burger2" aria-label="القائمة" data-burger>' + A.icon('menu') + '</button><a class="brand" href="index.html"><img src="images/logo-white.png" alt="أوان"></a><nav data-nav>' +
       links.map((l) => '<a href="' + l[0] + '"' + (l[0] === active ? ' class="on"' : '') + '>' + l[1] + '</a>').join('') + '</nav><span class="sp"></span>' +
       (me ? '<button class="me" data-me><span class="nm">' + esc(me.full_name || me.email) + '</span><span class="av">' + esc(A.initials(me.full_name)) + '</span></button>' : '<a class="btn b-pri b-sm" href="login.html">تسجيل الدخول</a>') +
-      '</div><div class="menu-pop" data-pop>' + (me ? '<div style="padding:10px 12px"><b class="fh" style="color:var(--ink)"></b><div class="tiny muted ltr" style="text-align:start" data-em></div><span class="badge bg-g" style="margin-top:6px">' + esc(A.roleName[me.role] || '') + '</span></div><a href="account.html#profile">' + A.icon('user') + 'ملفي الشخصي</a>' + (me.role === 'admin' ? '<a href="admin.html">' + A.icon('chart') + 'لوحة التحكم</a>' : '') + '<button data-out>' + A.icon('out') + 'تسجيل الخروج</button>' : '') + '</div></header>';
+      '</div><div class="menu-pop" data-pop>' + (me ? '<div style="padding:10px 12px"><b class="fh" style="color:var(--ink)"></b><div class="tiny muted ltr" style="text-align:start" data-em></div><span class="badge bg-g" style="margin-top:6px">' + esc(A.roleName[me.role] || '') + '</span></div><a href="account.html#profile">' + A.icon('user') + 'ملفي الشخصي</a>' + (me.role !== 'trainee' ? '<a href="admin.html">' + A.icon('chart') + 'لوحة التحكم</a>' : '') + '<button data-out>' + A.icon('out') + 'تسجيل الخروج</button>' : '') + '</div></header>';
     document.body.prepend(h);
     if (me) { h.querySelector('[data-pop] b').textContent = me.full_name || ''; h.querySelector('[data-em]').textContent = me.email || ''; }
     const pop = h.querySelector('[data-pop]');

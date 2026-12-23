@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الحضور | منصة أوان</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/awan-app.css?v=3">
+</head>
+<body>
+<main class="page" style="max-width:520px;margin:40px auto;padding:0 16px">
+  <div class="card" style="text-align:center">
+    <img src="images/logo-white.png" alt="أوان" style="height:48px;background:#0E3B39;padding:8px;border-radius:10px;margin:0 auto 14px">
+    <h1 style="font-size:24px">تسجيل الحضور</h1>
+    <div id="st" class="small" style="margin-top:12px">جار التحقق…</div>
+    <div id="q" class="tiny muted" style="margin-top:14px"></div>
+  </div>
+</main>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script>
+(async function () {
+  const A = window.Awan, st = document.getElementById('st'), qv = document.getElementById('q');
+  const QK = 'awan_checkin_queue';
+  const dev = A.ls.get('awan_device', null) || (() => { const d = A.uid(); A.ls.set('awan_device', d); return d; })();
+  const show = (html, ok) => { st.innerHTML = '<div class="' + (ok ? 'ok-box' : 'err-box') + '">' + html + '</div>'; };
+  const drawQ = () => { const q = A.ls.get(QK, []); qv.textContent = q.length ? q.length + ' تسجيل محفوظ على جهازك وسيُرفع تلقائيا عند عودة الاتصال' : ''; };
+  async function send(item) {
+    return A.rpc('check_in', { p_session: item.s, p_w: Number(item.w), p_token: item.t, p_device: dev, p_scanned_at: item.at });
+  }
+  /* رفع الطابور: كل سجل يُرسل مرة، والخادم يمنع التكرار لنفس اليوم */
+  async function flush() {
+    if (!navigator.onLine || !A.live) return;
+    const q = A.ls.get(QK, []); const keep = [];
+    for (const it of q) { try { await send(it); } catch (e) { if (/fetch|network|Failed/i.test(e.message)) keep.push(it); } }
+    A.ls.set(QK, keep); drawQ(); return q.length - keep.length;
+  }
+  addEventListener('online', async () => { const n = await flush(); if (n) show('عاد الاتصال ورُفع ' + n + ' تسجيل حضور', true); });
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  const s = A.qs('s'), w = A.qs('w'), t = A.qs('t');
+  drawQ();
+  if (!s || !w || !t) { await flush(); show('امسح رمز الحضور المعروض في القاعة بكاميرا الجوال.'); return; }
+  const item = { s, w, t, at: new Date().toISOString() };
+  if (!navigator.onLine) { const q = A.ls.get(QK, []); if (!q.some((x) => x.s === s && x.w === w)) q.push(item); A.ls.set(QK, q); drawQ(); show('لا يوجد اتصال الآن. حُفظ حضورك على جهازك وسيُرفع تلقائيا عند عودة الإنترنت.', true); return; }
+  const me = await A.auth.me();
+  if (!me) { A.ls.set('awan_pending_checkin', location.search); location.href = 'login.html?next=' + encodeURIComponent('checkin.html' + location.search); return; }
+  try { const r = await send(item); show('تم تسجيل حضورك ليوم ' + A.fmtDate(r.day) + '. شكرا ' + A.esc((me.full_name || '').split(' ')[0]), true); history.replaceState(null, '', 'checkin.html'); await flush(); }
+  catch (e) {
+    if (/fetch|network|Failed/i.test(e.message)) { const q = A.ls.get(QK, []); q.push(item); A.ls.set(QK, q); drawQ(); show('انقطع الاتصال. حُفظ حضورك وسيُرفع تلقائيا.', true); }
+    else show(A.esc(e.message) + '<br><span class="tiny">اطلب من المدرب عرض رمز جديد ثم امسحه مرة أخرى.</span>');
+  }
+})();
+</script>
+</body>
+</html>

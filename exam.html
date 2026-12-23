@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبار | منصة أوان</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/awan-app.css?v=3">
+</head>
+<body>
+<main class="page" style="max-width:760px;margin:30px auto;padding:0 16px" id="main"><div class="card empty">جار التحميل…</div></main>
+<script src="js/awan-config.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/awan-core.js"></script>
+<script>
+(async function () {
+  const A = window.Awan, esc = A.esc, main = document.getElementById('main');
+  const id = A.qs('id');
+  const me = await A.require(['trainee']).catch(() => null); if (!me) return;
+  await A.shell('');
+  if (!id) { main.innerHTML = '<div class="card empty">رابط الاختبار غير مكتمل</div>'; return; }
+  let x;
+  try { x = await A.rpc('start_assessment', { p_id: id }); } catch (e) { main.innerHTML = '<div class="card err-box">' + esc(e.message) + '</div>'; return; }
+  const done = (r) => {
+    main.innerHTML = '<div class="card" style="text-align:center"><h1>' + esc(x.title) + '</h1>' + (r.score == null ? '<div class="ok-box">شكرا، وصلت إجاباتك.</div>' : '<p style="font-size:40px;font-weight:700;margin:10px 0">' + Number(r.score).toFixed(0) + '%</p>' + (r.total ? '<p class="muted">' + r.right + ' إجابة صحيحة من ' + r.total + '</p>' : '')) +
+      '<a class="btn b-pri" href="account.html" style="margin-top:14px">العودة إلى حسابي</a></div>';
+  };
+  if (x.submitted) return done({ score: x.score });
+  const end = new Date(x.started_at).getTime() + x.duration_min * 60000;
+  const KEY = 'awan_exam_' + id; const saved = A.ls.get(KEY, {});
+  main.innerHTML = '<div class="card"><div class="row"><h1 style="margin:0;font-size:22px">' + esc(x.title) + '</h1><span class="sp"></span><b id="tm" class="badge bg-a" style="font-size:16px"></b></div><p class="tiny muted">تُحفظ إجاباتك أولا بأول، ويُسلَّم الاختبار تلقائيا عند انتهاء الوقت.</p></div>' +
+    '<form id="f">' + x.questions.map((q, i) => '<div class="card" style="margin-top:12px"><b>' + (i + 1) + '. ' + esc(q.question) + '</b>' +
+      (q.kind === 'text' ? '<textarea class="in" name="' + esc(q.id) + '" rows="3" style="margin-top:8px;width:100%">' + esc(saved[q.id] || '') + '</textarea>' :
+        (q.options || []).map((o, j) => '<label class="row" style="margin-top:8px;cursor:pointer"><input type="radio" name="' + esc(q.id) + '" value="' + j + '"' + (String(saved[q.id]) === String(j) ? ' checked' : '') + '> ' + esc(o) + '</label>').join('')) + '</div>').join('') +
+    '<button class="btn b-pri" style="margin-top:16px;width:100%" type="submit">تسليم الاختبار</button></form>';
+  const f = document.getElementById('f'), tm = document.getElementById('tm');
+  const answers = () => { const o = {}; new FormData(f).forEach((v, k) => { o[k] = /^\d+$/.test(v) ? Number(v) : v; }); return o; };
+  f.addEventListener('change', () => A.ls.set(KEY, answers()));
+  let sent = false;
+  const submit = async () => { if (sent) return; sent = true; try { const r = await A.rpc('submit_assessment', { p_id: id, p_answers: answers() }); A.ls.del(KEY); done(r); } catch (e) { sent = false; A.fail(e); } };
+  f.addEventListener('submit', async (e) => { e.preventDefault(); if (await A.ask('تسليم الاختبار الآن؟ لا يمكن التعديل بعد التسليم.', 'تسليم')) submit(); });
+  const tick = () => { const left = Math.max(0, end - Date.now()); const mm = Math.floor(left / 60000), ss = Math.floor(left / 1000) % 60; tm.textContent = mm + ':' + String(ss).padStart(2, '0'); if (!left) { A.toast('انتهى الوقت، يُسلَّم الاختبار'); submit(); } else setTimeout(tick, 500); };
+  tick();
+})();
+</script>
+</body>
+</html>
