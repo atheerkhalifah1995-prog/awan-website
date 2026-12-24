@@ -16,6 +16,9 @@ window.AWAN_CONFIG = {
     { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:openrelay.metered.ca:80'] },
     { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
   ],
+  /* خادم TURN بالمصادقة المؤقتة (يولّد المتصفح بيانات دخول صالحة 24 ساعة من السر العام الذي ينشره Metered).
+     عند إنشاء حساب TURN خاص ضع بياناته في iceServers أعلاه واحذف هذا السطر أو اجعله null. */
+  turnStatic: { host: 'staticauth.openrelay.metered.ca', secret: 'openrelayprojectsecret' },
   whatsapp: '966566306888',
   email: 'info@awan.com.sa',
   phone: '+966112366888',

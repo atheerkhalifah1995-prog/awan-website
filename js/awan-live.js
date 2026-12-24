@@ -38,10 +38,25 @@
     return { v: dummyV, a: dummyA };
   }
 
+  /* بيانات TURN المؤقتة وفق طريقة TURN REST: الاسم = وقت الانتهاء، وكلمة المرور = HMAC-SHA1(السر، الاسم) بترميز Base64 */
+  async function turnStatic(cfg) {
+    const user = (Math.floor(Date.now() / 1000) + 86400) + ':awan';
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(cfg.secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(user)));
+    let b = ''; sig.forEach((x) => { b += String.fromCharCode(x); });
+    return { urls: ['turn:' + cfg.host + ':80', 'turn:' + cfg.host + ':443', 'turn:' + cfg.host + ':443?transport=tcp'], username: user, credential: btoa(b) };
+  }
+  L.iceServers = async function () {
+    const list = (A.cfg.iceServers || [{ urls: 'stun:stun.l.google.com:19302' }]).slice();
+    if (A.cfg.turnStatic && window.crypto && crypto.subtle) { try { list.push(await turnStatic(A.cfg.turnStatic)); } catch (e) { console.warn(e); } }
+    return list;
+  };
+
   L.start = async function (session, me, course, isHost) {
     const pid = me.id + ':' + Math.random().toString(36).slice(2, 7);
     const S = { session, me, isHost, mic: false, cam: false, screen: false, hand: false, board: false, wbAllow: false, rec: null, peers: new Map(), pres: {}, strokes: [], poll: null, votes: {}, myVote: null, camTrack: null, micTrack: null, scrTrack: null, joined: Date.now(), attId: null, unread: 0, tab: 'chat' };
     const rtcOk = A.live && typeof RTCPeerConnection !== 'undefined';
+    S.ice = rtcOk ? await L.iceServers() : [];
     const root = $('#live');
     root.innerHTML = '<section class="stg"><div class="livebar"><b class="fh" style="font-size:18px">' + esc(course.title) + '</b>' + A.badge(A.sessionStatus, session.status) + '<span class="tiny" id="clock" style="opacity:.8"></span><span class="rec hide" id="recB">● تسجيل</span><span class="sp"></span><span class="tiny" style="opacity:.8" id="cnt"></span></div>' +
       '<div class="vids" id="vids"></div><div class="wb hide" id="wb"><canvas id="cv"></canvas><div class="row" style="position:absolute;top:10px;inset-inline-start:10px;gap:6px" id="wbt"></div></div>' +
@@ -68,8 +83,8 @@
     const local = new MediaStream();
     function peer(rp) {
       if (S.peers.has(rp)) return S.peers.get(rp);
-      const pc = new RTCPeerConnection({ iceServers: A.cfg.iceServers || [{ urls: 'stun:stun.l.google.com:19302' }] });
-      const p = { pc, polite: pid < rp, making: false, ignore: false, stream: new MediaStream() };
+      const pc = new RTCPeerConnection({ iceServers: S.ice });
+      const p = { pc, polite: pid < rp, making: false, ignore: false, stream: new MediaStream(), chain: Promise.resolve(), pending: [], born: Date.now(), rp };
       S.peers.set(rp, p);
       const ph = placeholders();
       p.aS = pc.addTrack(S.micTrack || ph.a, local); p.vS = pc.addTrack(S.scrTrack || S.camTrack || ph.v, local);
@@ -77,20 +92,49 @@
       pc.onicecandidate = (e) => { if (e.candidate) room.emit('sig', { to: rp, from: pid, candidate: e.candidate.toJSON() }); };
       pc.onnegotiationneeded = async () => { try { p.making = true; await pc.setLocalDescription(); room.emit('sig', { to: rp, from: pid, description: pc.localDescription.toJSON() }); } catch (e) { console.warn(e); } finally { p.making = false; } };
       p.net = 'new';
-      pc.oniceconnectionstatechange = () => { const st = pc.iceConnectionState; p.net = st; if (st === 'failed') { p.fails = (p.fails || 0) + 1; if (p.fails < 3) { try { pc.restartIce(); } catch (e) {} } } draw(); };
+      pc.oniceconnectionstatechange = () => { const st = pc.iceConnectionState; p.net = st; if (st === 'connected' || st === 'completed') { p.fails = 0; p.okAt = Date.now(); } if (st === 'failed') retry(p); if (st === 'disconnected') { clearTimeout(p.dT); p.dT = setTimeout(() => { if (pc.iceConnectionState === 'disconnected') retry(p); }, 5000); } draw(); };
+      /* حارس: أي اتصال لم يكتمل خلال 8 ثوان يُعاد التفاوض عليه، حتى 4 مرات */
+      p.watch = setInterval(() => {
+        const st = pc.iceConnectionState; if (pc.connectionState === 'closed') return clearInterval(p.watch);
+        const since = Date.now() - (p.lastTry || p.born);
+        if (!['connected', 'completed'].includes(st)) { if (since > 8000) retry(p); return; }
+        /* متصل لكن الصورة لا تصل رغم أن كاميرا المشارك مفتوحة */
+        /* متصل لكن الصورة لا تصل رغم أن كاميرا المشارك مفتوحة: نعد الإطارات المفكوكة فعلا */
+        const s = S.pres[rp] || {}; const rcv = pc.getReceivers().find((r) => r.track && r.track.kind === 'video'); if (!rcv || !(s.cam || s.screen)) { p.frames = null; return; }
+        rcv.getStats().then((st) => { let f = 0; st.forEach((r) => { if (r.type === 'inbound-rtp') f = r.framesDecoded || 0; });
+          if (p.frames == null || f > p.frames) { p.frames = f; p.frameAt = Date.now(); return; }
+          if (Date.now() - p.frameAt > 6000 && Date.now() - (p.okAt || 0) > 6000 && since > 8000) { p.frameAt = Date.now(); p.fails = Math.max(0, (p.fails || 0) - 1); retry(p); } }).catch(() => {});
+      }, 2000);
       return p;
     }
-    function drop(rp) { const p = S.peers.get(rp); if (p) { try { p.pc.close(); } catch (e) {} S.peers.delete(rp); } }
-    room.on('sig', async (m) => {
-      if (!rtcOk || m.to !== pid) return; const p = peer(m.from), pc = p.pc;
-      try {
-        if (m.description) {
-          const coll = m.description.type === 'offer' && (p.making || pc.signalingState !== 'stable');
-          p.ignore = !p.polite && coll; if (p.ignore) return;
-          await pc.setRemoteDescription(m.description);
-          if (m.description.type === 'offer') { await pc.setLocalDescription(); room.emit('sig', { to: m.from, from: pid, description: pc.localDescription.toJSON() }); }
-        } else if (m.candidate) { try { await pc.addIceCandidate(m.candidate); } catch (e) { if (!p.ignore) console.warn(e); } }
-      } catch (e) { console.warn(e); }
+    function retry(p) {
+      p.fails = (p.fails || 0) + 1; p.lastTry = Date.now(); if (p.fails > 4) { p.net = 'failed'; draw(); return; }
+      p.chain = p.chain.then(async () => { const pc = p.pc;
+        /* إذا ضاع الرد على عرضنا نتراجع عنه ثم نعيد التفاوض */
+        if (pc.signalingState === 'have-local-offer') { try { await pc.setLocalDescription({ type: 'rollback' }); } catch (e) {} }
+        try { pc.restartIce(); } catch (e) {}
+        if (pc.signalingState === 'stable' && !p.making) { try { p.making = true; await pc.setLocalDescription(); room.emit('sig', { to: p.rp, from: pid, description: pc.localDescription.toJSON() }); } catch (e) {} finally { p.making = false; } }
+      }).catch(() => {});
+    }
+    function drop(rp) { const p = S.peers.get(rp); if (p) { clearInterval(p.watch); clearTimeout(p.dT); try { p.pc.close(); } catch (e) {} S.peers.delete(rp); } }
+    /* رسائل كل مشارك تُعالج بالترتيب، والمرشحات تنتظر حتى يُطبَّق العرض (كانت تضيع على الشبكات البطيئة) */
+    async function handleSig(p, m) {
+      const pc = p.pc;
+      if (m.description) {
+        const coll = m.description.type === 'offer' && (p.making || pc.signalingState !== 'stable');
+        p.ignore = !p.polite && coll; if (p.ignore) return;
+        if (m.description.type === 'answer' && pc.signalingState !== 'have-local-offer') return;
+        await pc.setRemoteDescription(m.description);
+        const q = p.pending.splice(0); for (const c of q) { try { await pc.addIceCandidate(c); } catch (e) {} }
+        if (m.description.type === 'offer') { await pc.setLocalDescription(); room.emit('sig', { to: m.from, from: pid, description: pc.localDescription.toJSON() }); }
+      } else if (m.candidate) {
+        if (!pc.remoteDescription) { p.pending.push(m.candidate); return; }
+        try { await pc.addIceCandidate(m.candidate); } catch (e) { if (!p.ignore) console.warn(e); }
+      }
+    }
+    room.on('sig', (m) => {
+      if (!rtcOk || m.to !== pid) return; const p = peer(m.from);
+      p.chain = p.chain.then(() => handleSig(p, m)).catch((e) => console.warn(e));
     });
     const swap = (kind, track) => { const ph = placeholders(); S.peers.forEach((p) => { const s = kind === 'audio' ? p.aS : p.vS; if (s) s.replaceTrack(track || (kind === 'audio' ? ph.a : ph.v)).catch(() => {}); }); };
 
